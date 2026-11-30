@@ -337,6 +337,11 @@
     background: var(--bg); color: var(--text); font-family: inherit; outline: none;
   }
   .patient-field select:focus { border-color: var(--accent); }
+  .patient-field.wide { grid-column: 1 / -1; }
+  .birth-row { display: flex; align-items: center; gap: 6px; }
+  .birth-row select { width: auto; flex: 0 0 auto; }
+  .birth-row input { width: 100%; min-width: 0; flex: 1 1 0; }
+  .birth-row span { font-size: 14px; color: var(--text2); }
   @media screen and (min-width: 768px) { .patient-field select { font-size: 16px; } }
 
   /* ========== 検査用紙（印刷専用・#print-overlay） ========== */
@@ -656,9 +661,14 @@ body.preview-mode .tool-hook, body.preview-mode .tool-intro { display: none !imp
       <label>検査日</label>
       <input type="date" id="eval-date" onchange="calcAge()">
     </div>
-    <div class="patient-field">
+    <div class="patient-field wide">
       <label>生年月日</label>
-      <input type="date" id="birth-date" onchange="calcAge()">
+      <div class="birth-row">
+        <select id="birth-era" onchange="calcAge()"><option>明治</option><option>大正</option><option selected>昭和</option><option>平成</option><option>令和</option><option>西暦</option></select>
+        <input type="number" id="birth-y" min="1" max="2100" inputmode="numeric" placeholder="年" oninput="calcAge()"><span>年</span>
+        <input type="number" id="birth-m" min="1" max="12" inputmode="numeric" placeholder="月" oninput="calcAge()"><span>月</span>
+        <input type="number" id="birth-d" min="1" max="31" inputmode="numeric" placeholder="日" oninput="calcAge()"><span>日</span>
+      </div>
     </div>
     <div class="patient-field">
       <label>年齢</label>
@@ -676,7 +686,7 @@ body.preview-mode .tool-hook, body.preview-mode .tool-intro { display: none !imp
       <label>検査場所</label>
       <input type="text" id="exam-place" placeholder="（任意）">
     </div>
-    <div class="patient-field">
+    <div class="patient-field wide">
       <label>診断名・所見</label>
       <input type="text" id="diagnosis" placeholder="（任意）">
     </div>
@@ -1320,19 +1330,24 @@ function toggleBody(i) {
 
 
 function calcAge() {
-  const bv = document.getElementById('birth-date').value;
+  const era = document.getElementById('birth-era').value;
+  const y = parseInt(document.getElementById('birth-y').value, 10);
+  const m = parseInt(document.getElementById('birth-m').value, 10);
+  const d = parseInt(document.getElementById('birth-d').value, 10);
   const dv = document.getElementById('eval-date').value;
-  const ageEl = document.getElementById('patient-age');
-  if (!bv || !dv) return;
-  const b = new Date(bv), d = new Date(dv);
-  let age = d.getFullYear() - b.getFullYear();
-  if (d.getMonth() < b.getMonth() || (d.getMonth() === b.getMonth() && d.getDate() < b.getDate())) age--;
-  if (age >= 0 && age <= 130) ageEl.value = age;
+  if (!y || !m || !d || !dv) return;
+  const base = { '明治': 1867, '大正': 1911, '昭和': 1925, '平成': 1988, '令和': 2018, '西暦': 0 }[era];
+  const by = base + y;
+  const ev = new Date(dv);
+  let age = ev.getFullYear() - by;
+  if (ev.getMonth() + 1 < m || (ev.getMonth() + 1 === m && ev.getDate() < d)) age--;
+  if (age >= 0 && age <= 130) document.getElementById('patient-age').value = age;
 }
 function resetAll() {
   scores = new Array(ITEMS.length).fill(null);
   document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
-  ['patient-name', 'birth-date', 'patient-age', 'patient-sex', 'examiner', 'exam-place', 'diagnosis'].forEach(id => { document.getElementById(id).value = ''; });
+  ['patient-name', 'birth-y', 'birth-m', 'birth-d', 'patient-age', 'patient-sex', 'examiner', 'exam-place', 'diagnosis'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('birth-era').value = '昭和';
   document.getElementById('eval-date').value = new Date().toISOString().split('T')[0];
   updateTotal();
   ITEMS.forEach((_, i) => setBodyOpen(i, i === 0));
@@ -1347,7 +1362,7 @@ function buildSheet(filled) {
   const L = (...groups) => '<div class="sl">' + groups.join('') + '</div>';
   const line = w => '<span class="ln" style="width:' + w + 'mm"></span>';
 
-  let name = '', dateStr = '　　　年　　月　　日', birthStr = '　　　　年　　月　　日', ageStr = '　　　', sex = '', examiner = '', place = '', diag = '';
+  let name = '', dateStr = '　　　年　　月　　日', birthStr = '明・大・昭・平　　　年　　月　　日', ageStr = '　　　', sex = '', examiner = '', place = '', diag = '';
   const ymd = v => { const d = new Date(v); return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; };
   if (filled) {
     const val = id => esc(document.getElementById(id).value.trim());
@@ -1355,8 +1370,8 @@ function buildSheet(filled) {
     sex = document.getElementById('patient-sex').value;
     const dv = document.getElementById('eval-date').value;
     if (dv) dateStr = ymd(dv);
-    const bv = document.getElementById('birth-date').value;
-    if (bv) birthStr = ymd(bv);
+    const by = document.getElementById('birth-y').value, bm = document.getElementById('birth-m').value, bd = document.getElementById('birth-d').value;
+    if (by || bm || bd) birthStr = document.getElementById('birth-era').value + (by || '　') + '年' + (bm || '　') + '月' + (bd || '　') + '日';
     const ag = document.getElementById('patient-age').value;
     if (ag !== '') ageStr = esc(ag);
   }
