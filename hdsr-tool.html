@@ -331,6 +331,14 @@
 
 
 
+  .patient-field select {
+    width: 100%; font-size: 14px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font-family: inherit; outline: none;
+  }
+  .patient-field select:focus { border-color: var(--accent); }
+  @media screen and (min-width: 768px) { .patient-field select { font-size: 16px; } }
+
   /* ========== 検査用紙（印刷専用・#print-overlay） ========== */
   #print-overlay { display: none; }
   .blank-box { background: var(--accent-light); border: 1px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 20px; }
@@ -362,6 +370,7 @@
     .sl { white-space: nowrap; margin: 0.8mm 0; font-size: 9pt; }
     .sl .lbl2 { font-size: 8pt; margin-right: 0.5mm; }
     .sl .grp { display: inline-block; margin-right: 3mm; }
+    .hs .sel { display: inline-block; border: 0.3mm solid #000; border-radius: 50%; padding: 0 1.6mm; }
     .c { display: inline-block; width: 5.6mm; text-align: center; font-size: 10pt; font-weight: 700; }
     .vg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4mm 0; }
     .vg span.vl { font-size: 7.5pt; margin-right: 0.5mm; }
@@ -640,15 +649,38 @@ body.preview-mode .tool-hook, body.preview-mode .tool-intro { display: none !imp
   </div>
   <div class="patient-wrap">
     <div class="patient-field">
-      <label>患者名</label>
+      <label>氏名</label>
       <input type="text" id="patient-name" placeholder="（任意）">
     </div>
     <div class="patient-field">
-      <label>評価日</label>
-      <input type="date" id="eval-date">
+      <label>検査日</label>
+      <input type="date" id="eval-date" onchange="calcAge()">
+    </div>
+    <div class="patient-field">
+      <label>生年月日</label>
+      <input type="date" id="birth-date" onchange="calcAge()">
+    </div>
+    <div class="patient-field">
+      <label>年齢</label>
+      <input type="number" id="patient-age" min="0" max="130" inputmode="numeric" placeholder="生年月日から自動">
+    </div>
+    <div class="patient-field">
+      <label>性別</label>
+      <select id="patient-sex"><option value="">（未選択）</option><option value="男">男</option><option value="女">女</option></select>
+    </div>
+    <div class="patient-field">
+      <label>検査者</label>
+      <input type="text" id="examiner" placeholder="（任意）">
+    </div>
+    <div class="patient-field">
+      <label>検査場所</label>
+      <input type="text" id="exam-place" placeholder="（任意）">
+    </div>
+    <div class="patient-field">
+      <label>診断名・所見</label>
+      <input type="text" id="diagnosis" placeholder="（任意）">
     </div>
   </div>
-
   <div class="score-summary">
     <div>
       <div>
@@ -1287,21 +1319,24 @@ function toggleBody(i) {
 
 
 
+function calcAge() {
+  const bv = document.getElementById('birth-date').value;
+  const dv = document.getElementById('eval-date').value;
+  const ageEl = document.getElementById('patient-age');
+  if (!bv || !dv) return;
+  const b = new Date(bv), d = new Date(dv);
+  let age = d.getFullYear() - b.getFullYear();
+  if (d.getMonth() < b.getMonth() || (d.getMonth() === b.getMonth() && d.getDate() < b.getDate())) age--;
+  if (age >= 0 && age <= 130) ageEl.value = age;
+}
 function resetAll() {
-
   scores = new Array(ITEMS.length).fill(null);
-
   document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
-
-  document.getElementById('patient-name').value = '';
-
+  ['patient-name', 'birth-date', 'patient-age', 'patient-sex', 'examiner', 'exam-place', 'diagnosis'].forEach(id => { document.getElementById(id).value = ''; });
   document.getElementById('eval-date').value = new Date().toISOString().split('T')[0];
   updateTotal();
   ITEMS.forEach((_, i) => setBodyOpen(i, i === 0));
 }
-
-
-
 function esc(s) {
   return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
@@ -1312,12 +1347,20 @@ function buildSheet(filled) {
   const L = (...groups) => '<div class="sl">' + groups.join('') + '</div>';
   const line = w => '<span class="ln" style="width:' + w + 'mm"></span>';
 
-  let name = '', dateStr = '　　　年　　月　　日';
+  let name = '', dateStr = '　　　年　　月　　日', birthStr = '　　　　年　　月　　日', ageStr = '　　　', sex = '', examiner = '', place = '', diag = '';
+  const ymd = v => { const d = new Date(v); return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; };
   if (filled) {
-    name = esc(document.getElementById('patient-name').value);
+    const val = id => esc(document.getElementById(id).value.trim());
+    name = val('patient-name'); examiner = val('examiner'); place = val('exam-place'); diag = val('diagnosis');
+    sex = document.getElementById('patient-sex').value;
     const dv = document.getElementById('eval-date').value;
-    if (dv) { const d = new Date(dv); dateStr = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+    if (dv) dateStr = ymd(dv);
+    const bv = document.getElementById('birth-date').value;
+    if (bv) birthStr = ymd(bv);
+    const ag = document.getElementById('patient-age').value;
+    if (ag !== '') ageStr = esc(ag);
   }
+  const sexHtml = ['男', '女'].map(x => sex === x ? '<span class="sel">' + x + '</span>' : x).join('　・　');
 
   const rows = [
     { q: 'お歳はいくつですか？', note: '（2年までの誤差は正解）',
@@ -1367,10 +1410,10 @@ function buildSheet(filled) {
     + '<div class="hs-title">改訂長谷川式簡易知能評価スケール（HDS-R）</div>'
     + '<div class="hs-sub">9項目・30点満点　／　記録用紙</div>'
     + '<table class="hs-info"><colgroup><col style="width:17mm"><col style="width:36mm"><col style="width:15mm"><col style="width:24mm"><col style="width:20mm"><col style="width:26mm"><col style="width:15mm"><col style="width:20mm"></colgroup>'
-    + '<tr><td class="lb">氏名</td><td colspan="3">' + name + '</td><td class="lb">性別</td><td>男　・　女</td><td class="lb">年齢</td><td>　　　歳</td></tr>'
-    + '<tr><td class="lb">生年月日</td><td colspan="3">　　　　年　　月　　日</td><td class="lb">教育年数</td><td colspan="3">　　　　　年</td></tr>'
-    + '<tr><td class="lb">検査日</td><td colspan="3">' + dateStr + '</td><td class="lb">検査者</td><td colspan="3"></td></tr>'
-    + '<tr><td class="lb">検査場所</td><td colspan="3"></td><td class="lb">診断名・所見</td><td colspan="3"></td></tr>'
+    + '<tr><td class="lb">氏名</td><td colspan="3">' + name + '</td><td class="lb">性別</td><td>' + sexHtml + '</td><td class="lb">年齢</td><td>' + ageStr + '歳</td></tr>'
+    + '<tr><td class="lb">生年月日</td><td colspan="3">' + birthStr + '</td><td class="lb">検査日</td><td colspan="3">' + dateStr + '</td></tr>'
+    + '<tr><td class="lb">検査者</td><td colspan="3">' + examiner + '</td><td class="lb">検査場所</td><td colspan="3">' + place + '</td></tr>'
+    + '<tr><td class="lb">診断名・所見</td><td colspan="7">' + diag + '</td></tr>'
     + '</table>'
     + '<table class="hs-tbl"><colgroup><col style="width:8mm"><col style="width:63mm"><col style="width:51mm"><col style="width:52mm"><col style="width:16mm"></colgroup>'
     + '<thead><tr><th>No.</th><th>質問内容</th><th>回答（記入欄）</th><th>採点（該当する数字に○）</th><th>得点</th></tr></thead>'
