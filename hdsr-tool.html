@@ -331,107 +331,52 @@
 
 
 
-  /* 印刷ヘッダー */
+  /* ========== 検査用紙（印刷専用・#print-overlay） ========== */
+  #print-overlay { display: none; }
+  .blank-box { background: var(--accent-light); border: 1px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 20px; }
+  .blank-box-title { font-weight: 700; font-size: 15px; color: var(--accent); margin-bottom: 6px; }
+  .blank-box p { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 10px; }
 
-  .print-header { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 8mm; }
+    html, body { height: auto !important; overflow: visible !important; background: #fff !important; padding: 0 !important; }
+    body > *:not(#print-overlay) { display: none !important; }
+    #print-overlay { display: block !important; }
 
-
-
-  /* ========== 印刷スタイル ========== */
-
-  @media print { .author-block-top, .author-block-bottom { display: none !important; }
-
-    @page { size: A4 portrait; margin: 8mm 8mm 8mm 8mm; }
-
-    html, body { height: auto !important; overflow: visible !important; background: #fff !important; padding: 0; }
-
-    header { display: none !important; }
-
-    .container { max-width: 100%; padding: 0; }
-
-
-
-    /* 印刷時はツール本体を非表示、印刷用テーブルを表示 */
-
-    .print-header { display: flex !important; justify-content: space-between; align-items: flex-end; margin-bottom: 8px; border-bottom: 2px solid #2a5c45; padding-bottom: 5px; }
-
-    .print-title { font-size: 13pt; font-weight: 700; color: #2a5c45; }
-
-    .print-sub { font-size: 8.5pt; color: #666; }
-
-
-
-    .patient-wrap { border: 1px solid #ccc; padding: 6px 10px; margin-bottom: 8px; }
-
-    .patient-field label { font-size: 8.5pt; }
-
-    .patient-field input { font-size: 11pt; padding: 3px 6px; }
-
-
-
-    .score-summary { border: 1.5px solid #333; padding: 6px 12px; margin-bottom: 10px; }
-
-    .score-total { font-size: 24pt; color: #000; }
-
-    .score-max { font-size: 12pt; color: #555; }
-
-    .score-label { font-size: 8pt; }
-
-    .score-judge { font-size: 9.5pt; padding: 2px 10px; margin-bottom: 3px; }
-
-    .judge-normal { background: #e8f2ed !important; color: #2a5c45 !important; border: 1px solid #2a5c45; }
-
-    .judge-border { background: #fdf6e3 !important; color: #8a5c00 !important; border: 1px solid #8a5c00; }
-
-    .judge-dementia { background: #fdf0f0 !important; color: #b83030 !important; border: 1px solid #b83030; }
-
-    .score-progress { display: none; }
-
-
-
-    .btn-row { display: none !important; }
-
-
-    .info-section { display: none !important; }
-
-    #items-container { display: none !important; }
-    .no-print { display: none !important; }
-    .global-nav { display: none !important; }
-
-
-
-    /* 印刷用テーブル */
-
-    .print-table { display: table !important; width: 100%; border-collapse: collapse; font-size: 9.5pt; }
-
-    .print-table th {
-
-      background: #2a5c45 !important; color: #fff !important;
-
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
-
-      padding: 5px 8px; text-align: left; font-size: 9pt;
-
-    }
-
-    .print-table td { padding: 5px 8px; border: 1px solid #ccc; vertical-align: top; }
-
-    .print-table tr:nth-child(even) td { background: #f9f9f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-
-    .pt-num { width: 6%; text-align: center; font-weight: 700; color: #2a5c45; }
-
-    .pt-name { width: 28%; font-weight: 700; }
-
-    .pt-q { width: 42%; font-size: 8.5pt; color: #444; line-height: 1.4; }
-
-    .pt-max { width: 8%; text-align: center; color: #666; }
-
-    .pt-score { width: 16%; text-align: center; font-size: 11pt; font-weight: 700; border-left: 2px solid #2a5c45 !important; }
-
-    .print-memo { margin-top: 10px; border: 1px solid #ccc; padding: 6px 10px; font-size: 8.5pt; color: #666; min-height: 40px; }
-
-    .print-memo-label { font-size: 8pt; font-weight: 700; color: #2a5c45; margin-bottom: 3px; }
-
+    .hs { color: #000; font-size: 9.5pt; line-height: 1.35; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hs table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .hs td, .hs th { border: 0.3mm solid #000; vertical-align: top; }
+    .hs-title { text-align: center; font-size: 14pt; font-weight: 700; margin: 0 0 0.8mm; }
+    .hs-sub { text-align: center; font-size: 8pt; margin: 0 0 2.5mm; }
+    .hs-info { margin-bottom: 2.5mm; }
+    .hs-info td { padding: 1mm 2mm; height: 6.8mm; vertical-align: middle; font-size: 9pt; }
+    .hs-info td.lb { background: #e6e6e6; text-align: center; font-weight: 700; font-size: 8.5pt; }
+    .hs-tbl th { background: #d9d9d9; font-size: 8.5pt; padding: 1mm; text-align: center; }
+    .hs-tbl td { padding: 1.1mm 2mm; }
+    .hs-tbl tr { break-inside: avoid; page-break-inside: avoid; }
+    .hs-tbl td.no { text-align: center; font-weight: 700; font-size: 11pt; }
+    .q-main { font-weight: 700; font-size: 9.5pt; }
+    .q-note { font-size: 7.8pt; margin-top: 0.6mm; line-height: 1.35; }
+    .wr { margin: 0.6mm 0 1.2mm; white-space: nowrap; font-size: 9pt; }
+    .ln { display: inline-block; border-bottom: 0.25mm solid #000; height: 4.6mm; vertical-align: bottom; margin: 0 1mm; }
+    .sl { white-space: nowrap; margin: 0.8mm 0; font-size: 9pt; }
+    .sl .lbl2 { font-size: 8pt; margin-right: 0.5mm; }
+    .sl .grp { display: inline-block; margin-right: 3mm; }
+    .c { display: inline-block; width: 5.6mm; text-align: center; font-size: 10pt; font-weight: 700; }
+    .vg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4mm 0; }
+    .vg span.vl { font-size: 7.5pt; margin-right: 0.5mm; }
+    .vlist { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3mm; }
+    .vlist div { border-bottom: 0.25mm dotted #000; height: 4.7mm; font-size: 8pt; line-height: 4.7mm; }
+    .hs-tbl td.pt { text-align: center; vertical-align: middle; }
+    .pt .pv { display: block; font-size: 13pt; font-weight: 700; min-height: 6mm; }
+    .pt .pm { display: block; font-size: 7.5pt; }
+    .hs-total { margin-top: 2.5mm; }
+    .hs-total td { padding: 1.6mm 2.4mm; vertical-align: middle; }
+    .hs-total td.lb { background: #e6e6e6; font-weight: 700; text-align: center; width: 24mm; }
+    .hs-total td.big { width: 38mm; text-align: center; font-size: 15pt; font-weight: 700; }
+    .hs-total td.jd { font-size: 8pt; line-height: 1.5; }
+    .hs-memo { margin-top: 2.5mm; border: 0.3mm solid #000; padding: 1.4mm 2.4mm; height: 15mm; font-size: 8.5pt; font-weight: 700; }
+    .hs-foot { margin-top: 2mm; font-size: 7pt; line-height: 1.5; color: #333; }
   }
 
 
@@ -685,18 +630,15 @@ body.preview-mode .tool-hook, body.preview-mode .tool-intro { display: none !imp
 </div>
 
 <h2 class="tool-hook" style="font-size:18px;font-weight:700;color:var(--heading);margin-bottom:8px;">合計点だけでなく、どこで失点したかも</h2>
-<p class="tool-intro" style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:20px;">HDS-R9項目を、質問文を確認しながら採点できます。合計点とあわせて項目ごとの失点も記録されます。採点から印刷までを一画面で行えます。</p>
+<p class="tool-intro" style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:20px;">HDS-R9項目を、質問文を確認しながら採点できます。合計点とあわせて項目ごとの失点も記録されます。採点から印刷までを一画面で行えます。何も入力せずに印刷すれば、問題文と記入欄つきの白紙の検査用紙としても使えます。</p>
 
 
 
-  <div class="print-header">
-    <div>
-      <div class="print-title">HDS-R（改訂長谷川式簡易知能評価スケール）</div>
-      <div class="print-sub">9項目・30点満点</div>
-    </div>
-    <div class="print-sub" id="print-date"></div>
+  <div class="blank-box">
+    <div class="blank-box-title">📄 検査用紙として使いたい方へ</div>
+    <p>何も入力しなくても、このボタンを押すだけで、問題文・記入欄・採点欄つきの検査用紙（A4・1枚）を印刷、またはPDF保存できます。</p>
+    <button class="btn btn-primary" style="width:100%;" onclick="printSheet(false)">🖨️ 白紙のまま印刷する</button>
   </div>
-
   <div class="patient-wrap">
     <div class="patient-field">
       <label>患者名</label>
@@ -726,30 +668,6 @@ body.preview-mode .tool-hook, body.preview-mode .tool-intro { display: none !imp
 
   <div id="items-container"></div>
 
-  <!-- 印刷用テーブル（画面では非表示） -->
-  <table class="print-table" id="print-table" style="display:none;">
-    <thead>
-      <tr>
-        <th class="pt-num">No.</th>
-        <th class="pt-name">項目</th>
-        <th class="pt-q">質問・採点基準</th>
-        <th class="pt-max">満点</th>
-        <th class="pt-score">得点</th>
-      </tr>
-    </thead>
-    <tbody id="print-tbody"></tbody>
-    <tfoot>
-      <tr>
-        <td colspan="3" style="text-align:right; font-weight:700; padding:6px 8px;">合計</td>
-        <td class="pt-max">30</td>
-        <td class="pt-score" id="print-total">—</td>
-      </tr>
-    </tfoot>
-  </table>
-  <div class="print-memo" style="display:none;">
-    <div class="print-memo-label">備考・特記事項</div>
-  </div>
-
   <div class="btn-row">
     <button class="btn btn-primary" onclick="printPage()">🖨️ 印刷 / PDF保存</button>
     <button class="btn btn-secondary" onclick="resetAll()">リセット</button>
@@ -761,7 +679,7 @@ body.preview-mode .tool-hook, body.preview-mode .tool-intro { display: none !imp
     <p class="info-text">HDS-R（改訂長谷川式簡易知能評価スケール）は、1974年に長谷川和夫らによって開発され、1991年に改訂された認知機能スクリーニングツールです。9項目30点満点で評価し、20点以下で認知症の疑いがあるとされています。日本で最も広く使用されている認知症スクリーニング検査のひとつです。</p>
 
     <h2 class="info-title">使い方</h2>
-    <p class="info-text">各項目をタップして採点します。印刷して記録用紙として使用することも、検査後に結果を入力して保存することも可能です。採点後は「印刷 / PDF保存」ボタンで記録として残せます。</p>
+    <p class="info-text">各項目をタップして採点します。白紙の検査用紙として印刷して使うことも、検査後に結果を入力して保存することも可能です。「白紙のまま印刷する」を押すと、問題文・記入欄・採点欄つきの検査用紙（A4・1枚）が出ます。採点後に「印刷 / PDF保存」を押すと、氏名・評価日・各項目の得点・合計を入れた記録として残せます。</p>
 
     <h2 class="info-title">判定の目安</h2>
     <table style="width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;">
@@ -1385,82 +1303,92 @@ function resetAll() {
 
 
 
-function printPage() {
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+// 検査用紙（印刷用）のHTMLを組み立てる。filled=false なら白紙。
+function buildSheet(filled) {
+  const C = n => '<span class="c">' + n + '</span>';
+  const G = (label, nums) => '<span class="grp">' + (label ? '<span class="lbl2">' + label + '</span>' : '') + nums.map(C).join('') + '</span>';
+  const L = (...groups) => '<div class="sl">' + groups.join('') + '</div>';
+  const line = w => '<span class="ln" style="width:' + w + 'mm"></span>';
 
-  // 評価日セット
+  let name = '', dateStr = '　　　年　　月　　日';
+  if (filled) {
+    name = esc(document.getElementById('patient-name').value);
+    const dv = document.getElementById('eval-date').value;
+    if (dv) { const d = new Date(dv); dateStr = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  }
 
-  document.getElementById('print-date').textContent =
-
-    '評価日：' + (document.getElementById('eval-date').value
-
-      ? new Date(document.getElementById('eval-date').value).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })
-
-      : new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' }));
-
-
-
-  // 印刷用テーブルを生成
-
-  const qTexts = [
-
-    'お年はいくつですか？（2歳までの誤差は正解）',
-
-    '今日は何年の何月何日ですか？何曜日ですか？（各1点）',
-
-    'ここはどこですか？（自発2点・ヒント後1点）',
-
-    '今から言う3つの言葉を繰り返してください。後でまた聞きます。①桜・猫・電車　②梅・犬・自動車',
-
-    '100から7を引いてください。そこからまた7を引くと？（各1点）',
-
-    '今から言う数字を逆から言ってください。6-8-2 / 3-5-2-9（各1点）',
-
-    '少し前に覚えてもらった3つの言葉をもう一度言ってください。（自発2点・ヒント1点）',
-
-    '今から5つの物を見せます。隠した後で何があったか言ってください。（各1点）',
-
-    '知っている野菜の名前をできるだけ多く言ってください。（60秒・5個=0点〜10個以上=5点）',
-
+  const rows = [
+    { q: 'お歳はいくつですか？', note: '（2年までの誤差は正解）',
+      ans: '<div class="wr">' + line(26) + '歳</div>',
+      sc: L(G('', [0, 1])) },
+    { q: '今日は何年の何月何日ですか？　何曜日ですか？', note: '（年・月・日・曜日が正解でそれぞれ1点ずつ）',
+      ans: '<div class="wr">年' + line(15) + '　月' + line(11) + '</div><div class="wr">日' + line(11) + '　曜日' + line(15) + '</div>',
+      sc: L(G('年', [0, 1]), G('月', [0, 1])) + L(G('日', [0, 1]), G('曜日', [0, 1])) },
+    { q: '私たちが今いるところはどこですか？', note: '（自発的に出れば2点。5秒おいて、「家ですか？　病院ですか？　施設ですか？」のなかから正しい選択をすれば1点）',
+      ans: '<div class="wr">回答' + line(36) + '</div>',
+      sc: L(G('', [0, 1, 2])) },
+    { q: 'これから言う3つの言葉を言ってみてください。あとでまた聞きますので、よく覚えておいてください。', note: '（以下の系列のいずれか1つで行い、採用した系列に○をつけておく）',
+      ans: '<div class="wr" style="font-size:8.4pt">系列1　a）桜　b）猫　c）電車</div><div class="wr" style="font-size:8.4pt">系列2　a）梅　b）犬　c）自動車</div>',
+      sc: L(G('a', [0, 1]), G('b', [0, 1])) + L(G('c', [0, 1])) },
+    { q: '100から7を順番に引いてください。', note: '（「100引く7は？」、それからまた7を引くと？と質問する。最初の答えが不正解の場合は、打ち切る）',
+      ans: '<div class="wr">100−7＝' + line(14) + '</div><div class="wr">それから−7＝' + line(14) + '</div>',
+      sc: L(G('93', [0, 1]), G('86', [0, 1])) },
+    { q: '私がこれから言う数字を逆から言ってください。', note: '（6-8-2、3-5-2-9を逆に言ってもらう。3桁逆唱に失敗したら、打ち切る）',
+      ans: '<div class="wr">6-8-2　→' + line(18) + '</div><div class="wr">3-5-2-9　→' + line(18) + '</div>',
+      sc: L(G('2-8-6', [0, 1])) + L(G('9-2-5-3', [0, 1])) },
+    { q: '先ほど覚えてもらった言葉をもう一度言ってみてください。', note: '（自発的に回答があれば各2点。回答がない場合は以下のヒントを与え、正解であれば1点。ヒント　a）植物　b）動物　c）乗り物）',
+      ans: '<div class="wr">a）' + line(24) + '</div><div class="wr">b）' + line(24) + '</div><div class="wr">c）' + line(24) + '</div>',
+      sc: L(G('a', [0, 1, 2])) + L(G('b', [0, 1, 2])) + L(G('c', [0, 1, 2])) },
+    { q: 'これから5つの品物を見せます。それを隠しますので、何があったか言ってください。', note: '（時計、鍵、タバコ、ペン、硬貨など、必ず相互に無関係なもの）',
+      ans: '<div class="vlist"><div>1</div><div>4</div><div>2</div><div>5</div><div>3</div></div>',
+      sc: L(G('', [0, 1, 2, 3, 4, 5])) },
+    { q: '知っている野菜の名前をできるだけ多く言ってください。', note: '（答えた野菜の名前を記入する。途中で詰まり、約10秒待っても出ない場合は、そこで打ち切る）',
+      ans: '<div class="vlist"><div>1</div><div>6</div><div>2</div><div>7</div><div>3</div><div>8</div><div>4</div><div>9</div><div>5</div><div>10</div></div>',
+      sc: '<div class="vg">' + [['〜5個', 0], ['6個', 1], ['7個', 2], ['8個', 3], ['9個', 4], ['10個〜', 5]].map(x => '<span><span class="vl">' + x[0] + '</span>' + C(x[1]) + '</span>').join('') + '</div>' },
   ];
 
-
-
-  const tbody = document.getElementById('print-tbody');
-
-  tbody.innerHTML = ITEMS.map((item, i) => {
-
+  const body = rows.map((r, i) => {
     const s = scores[i];
-
-    return `<tr>
-
-      <td class="pt-num">${i+1}</td>
-
-      <td class="pt-name">${item.name}</td>
-
-      <td class="pt-q">${qTexts[i]}</td>
-
-      <td class="pt-max" style="text-align:center;">${item.max}</td>
-
-      <td class="pt-score">${s !== null ? s : ''}</td>
-
-    </tr>`;
-
+    const v = (filled && s !== null) ? s : '';
+    return '<tr><td class="no">' + (i + 1) + '</td>'
+      + '<td><div class="q-main">' + r.q + '</div><div class="q-note">' + r.note + '</div></td>'
+      + '<td>' + r.ans + '</td>'
+      + '<td>' + r.sc + '</td>'
+      + '<td class="pt"><span class="pv">' + v + '</span><span class="pm">／' + ITEMS[i].max + '</span></td></tr>';
   }).join('');
 
+  const any = filled && scores.some(s => s !== null);
+  const total = scores.reduce((sum, v) => sum + (v !== null ? v : 0), 0);
+  const judge = any ? '　判定：' + getJudge(total).label : '';
 
-
-  const total = scores.reduce((s, v) => s + (v !== null ? v : 0), 0);
-
-  document.getElementById('print-total').textContent = scores.some(s => s !== null) ? total : '—';
-
-
-
-  window.print();
-
+  return '<div class="hs">'
+    + '<div class="hs-title">改訂長谷川式簡易知能評価スケール（HDS-R）</div>'
+    + '<div class="hs-sub">9項目・30点満点　／　記録用紙</div>'
+    + '<table class="hs-info"><colgroup><col style="width:17mm"><col style="width:36mm"><col style="width:15mm"><col style="width:24mm"><col style="width:20mm"><col style="width:26mm"><col style="width:15mm"><col style="width:20mm"></colgroup>'
+    + '<tr><td class="lb">氏名</td><td colspan="3">' + name + '</td><td class="lb">性別</td><td>男　・　女</td><td class="lb">年齢</td><td>　　　歳</td></tr>'
+    + '<tr><td class="lb">生年月日</td><td colspan="3">　　　　年　　月　　日</td><td class="lb">教育年数</td><td colspan="3">　　　　　年</td></tr>'
+    + '<tr><td class="lb">検査日</td><td colspan="3">' + dateStr + '</td><td class="lb">検査者</td><td colspan="3"></td></tr>'
+    + '<tr><td class="lb">検査場所</td><td colspan="3"></td><td class="lb">診断名・所見</td><td colspan="3"></td></tr>'
+    + '</table>'
+    + '<table class="hs-tbl"><colgroup><col style="width:8mm"><col style="width:63mm"><col style="width:51mm"><col style="width:52mm"><col style="width:16mm"></colgroup>'
+    + '<thead><tr><th>No.</th><th>質問内容</th><th>回答（記入欄）</th><th>採点（該当する数字に○）</th><th>得点</th></tr></thead>'
+    + '<tbody>' + body + '</tbody></table>'
+    + '<table class="hs-total"><tr><td class="lb">合計得点</td><td class="big">' + (any ? total : '') + '　／30</td>'
+    + '<td class="jd">20点以下：認知症の疑い　21〜23点：境界域　24点以上：正常範囲の目安' + judge + '<br>スクリーニングの目安であり、確定診断ではありません。</td></tr></table>'
+    + '<div class="hs-memo">備考・特記事項（拒否・中断・ヒントの有無、検査中の様子など）</div>'
+    + '<div class="hs-foot">HDS-R：加藤伸司ほか. 改訂長谷川式簡易知能評価スケール（HDS-R）の作成. 老年精神医学雑誌 2(11):1339-1347, 1991.　／　この記録用紙は、リハツール（reha-tool.jp）が独自のレイアウトで作成したものです。</div>'
+    + '</div>';
 }
-
-
-
+function printSheet(filled) {
+  let ov = document.getElementById('print-overlay');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'print-overlay'; document.body.appendChild(ov); }
+  ov.innerHTML = buildSheet(filled);
+  window.print();
+}
+function printPage() { printSheet(true); }
 function render() {
 
   const c = document.getElementById('items-container');
