@@ -651,10 +651,11 @@ body.preview-mode .copy-hint { display: none !important; }
 </div>
 <p class="copy-hint">コピーした点数は、<a href="/keikakusho-tool.html">リハビリテーション総合実施計画書 作成ツール</a>に貼り付けられます。</p>
 <div class="actions" style="margin-top:10px;">
-<button class="btn btn-save" onclick="saveData()">💾 保存（ファイルに書き出す）</button>
-<button class="btn btn-load" onclick="document.getElementById('load-file-input').click()">📂 前回のデータを読み込む</button>
-<input type="file" id="load-file-input" accept=".json" style="display:none;" onchange="loadData(event)">
+<button class="btn btn-save" onclick="saveData()">📊 Excelに保存（経過表）</button>
+<button class="btn btn-load" onclick="document.getElementById('load-file-input').click()">📂 前回のExcelから続きを入力</button>
+<input type="file" id="load-file-input" accept=".xlsx,.json" style="display:none;" onchange="loadData(event)">
 </div>
+<p class="copy-hint">評価日ごとの点数を、1つのExcelに横へ追加していきます。運動・認知の合計とFIM利得は自動で計算されます。</p>
 <div id="toast" class="toast"></div>
   <div class="info-section" style="margin-top:40px;border-top:1px solid var(--border);padding-top:32px;">
 
@@ -670,12 +671,14 @@ body.preview-mode .copy-hint { display: none !important; }
     </div>
 
     <div style="margin-bottom:28px;">
-      <h2 style="font-size:15px;font-weight:700;color:var(--primary);margin-bottom:10px;">前回のデータを引き継いで使う方法</h2>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8;">1. 今回の入力が終わったら「💾 保存（ファイルに書き出す）」を押してファイルを保存してください。保存すると「山田太郎_20260926.json」のような名前で保存されますが、ファイル名は自由にリネームしていただいて構いません。</p>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">2. 保存先は端末によって異なります。パソコンの場合は、患者さんごとにフォルダを作り、そのファイルを入れておいてください。スマホ・タブレットの場合は、多くの場合「ダウンロード」フォルダに自動で入ります。ファイル名に患者さんの名前が入っているので、次回はファイル一覧から名前で探してください（後から「ファイル」アプリでフォルダに移動していただいても構いません）。</p>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">3. 次回は、入力を始める前に「📂 前回のデータを読み込む」からそのファイルを選んでください。前回の点数や基本情報がすべて復元されるので、変化があった項目だけ直せば完了です（FIMの経時的な変化を比較・更新するのに便利です）。</p>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">保存したデータはお使いの端末のファイルとしてのみ保存され、サーバーに送信されることは一切ありません。</p>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">ファイル名には入力した氏名がそのまま使われます。個人情報が気になる場合は、保存後にファイル名をイニシャルや、施設内で使っている管理番号（例：患者001_20260926.json）などに変更していただくことをおすすめします。</p>
+      <h2 style="font-size:15px;font-weight:700;color:var(--primary);margin-bottom:10px;">経過をExcelに残して、次回は続きから</h2>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;">1. 入力が終わったら「📊 Excelに保存（経過表）」を押してください。「山田太郎_FIM経過.xlsx」のようなファイルができます。縦に18項目、横に評価日が並ぶ表で、運動・認知の合計とFIM利得（運動）は数式で自動計算されます。</p>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">2. 次回は「📂 前回のExcelから続きを入力」でそのファイルを選んでください。基本情報と最新の点数が復元されます（評価日は今日の日付になります）。変化した項目だけ直して、もう一度「Excelに保存」を押すと、同じ表の右側に新しい評価日の列が増えます。入院時・中間・退院時の変化が、1枚の表で見られます。</p>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">3. 保存先は端末によって異なります。パソコンの場合は、患者さんごとにフォルダを作って入れておくと探しやすくなります。スマホ・タブレットの場合は、多くの場合「ダウンロード」フォルダに自動で入ります。同じ名前で保存し直すと、端末によっては名前の末尾に「(1)」が付くことがあります。次回の読み込みには、いちばん新しいファイルを選んでください。</p>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">Excelの表の点数（1〜7）は、Excel上で直接直すこともできます。合計とFIM利得は再計算されます。ただし、読み込めるのは、このツールで保存した表の並びのままのファイルです（行や列の入れ替え・追加をすると読み込めません）。</p>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">保存したデータはお使いの端末のファイルとしてのみ保存され、サーバーに送信されることは一切ありません。Excelファイルの作成も、お使いのブラウザの中で行われます。</p>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">ファイル名には入力した氏名がそのまま使われます。個人情報が気になる場合は、保存後にファイル名をイニシャルや、施設内で使っている管理番号（例：患者001_FIM経過.xlsx）などに変更していただくことをおすすめします。</p>
+      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-top:8px;">以前の「.json」形式で保存したファイルも、「前回のExcelから続きを入力」から読み込めます。読み込んだあとにExcelへ保存すると、以降は経過表になります。</p>
     </div>
 
     <div style="margin-bottom:28px;">
@@ -1236,12 +1239,12 @@ if (!isNaN(admissionFim) && admissionFim >= 13 && admissionFim <= 91) {
 document.getElementById('progress-fill').style.width = ((total - 18) / 108 * 100) + '%';
 }
 
-function showToast(message) {
+function showToast(message, ms) {
   const toast = document.getElementById('toast');
   if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2500);
+  setTimeout(() => toast.classList.remove('show'), ms || 2500);
 }
 
 // 利用状況の計測（GA4のイベント）。患者名・点数などの入力内容は送らない。
@@ -1253,44 +1256,237 @@ function trackFim(name) {
   }
 }
 
-function saveData() {
+// ---- Excel（経過表）の保存・読み込み ----
+// 表の並び：C2=患者名、C3=入院時FIM運動合計、5行目=評価日、6行目=評価者、7〜24行目=A〜Rの18項目、D列から右へ評価ごとの列
+const XLSX_SHEET = 'FIM経過';
+const XLSX_ITEM_ROW = 7;
+let fimHistory = [];      // 読み込んだExcelにある過去の評価 [{date:'YYYY-MM-DD', evaluator, scores:{A..R}}]
+let fimHistoryName = '';  // そのExcelの患者名
+
+function loadExcelJS() {
+  if (window.ExcelJS) return Promise.resolve();
+  if (loadExcelJS.p) return loadExcelJS.p;
+  loadExcelJS.p = new Promise((resolve, reject) => {
+    const sc = document.createElement('script');
+    sc.src = '/vendor/exceljs.min.js';
+    sc.onload = resolve;
+    sc.onerror = () => { loadExcelJS.p = null; reject(new Error('exceljs')); };
+    document.head.appendChild(sc);
+  });
+  return loadExcelJS.p;
+}
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function cellVal(cell) {
+  let v = cell.value;
+  if (v && typeof v === 'object' && !(v instanceof Date)) {
+    if (v.result !== undefined) v = v.result;
+    else if (v.richText) v = v.richText.map(t => t.text).join('');
+    else if (v.text !== undefined) v = v.text;
+  }
+  return v;
+}
+
+function normDate(v) {
+  if (v instanceof Date && !isNaN(v)) {
+    return v.getUTCFullYear() + '-' + String(v.getUTCMonth() + 1).padStart(2, '0') + '-' + String(v.getUTCDate()).padStart(2, '0');
+  }
+  const m = String(v).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  return m ? m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0') : String(v).trim();
+}
+
+async function saveData() {
   trackFim('fim_save');
-  const patientName = document.getElementById('patient-name').value;
-  const evalDate = document.getElementById('eval-date').value;
+  const patientName = document.getElementById('patient-name').value.trim();
+  const evalDate = document.getElementById('eval-date').value || todayStr();
   const admissionFim = document.getElementById('admission-fim').value;
   const evaluatorName = document.getElementById('evaluator-name').value;
-  
-  const data = {
-    patientName,
-    evalDate,
-    admissionFim,
-    evaluatorName,
-    scores
-  };
-  
-  const json = JSON.stringify(data, null, 2);
-  const blob = new Blob([json], { type: 'application/json' });
+
+  if (fimHistory.length && patientName !== fimHistoryName) {
+    if (!confirm('読み込んだExcelとは患者名が違います。\n前回までの列を引き継がず、新しいExcelとして保存しますか？')) return;
+    fimHistory = [];
+  }
+
+  showToast('Excelを作成しています…', 4000);
+  try { await loadExcelJS(); } catch (e) {
+    alert('Excelの作成に必要な部品を読み込めませんでした。通信状態を確認して、もう一度お試しください。');
+    return;
+  }
+
+  const cols = fimHistory.filter(h => h.date !== evalDate)
+    .concat([{ date: evalDate, evaluator: evaluatorName, scores: Object.assign({}, scores) }])
+    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+
+  const allItems = fimData.flatMap(c => c.items.map(i => ({ id: i.id, name: i.name, cat: c.category })));
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet(XLSX_SHEET, {
+    views: [{ state: 'frozen', xSplit: 3, ySplit: 6 }],
+    pageSetup: { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+  });
+  ws.getColumn(1).width = 5;
+  ws.getColumn(2).width = 20;
+  ws.getColumn(3).width = 22;
+  cols.forEach((_, i) => { ws.getColumn(4 + i).width = 12; });
+
+  const thin = { style: 'thin', color: { argb: 'FFBBBBBB' } };
+  const border = { top: thin, left: thin, bottom: thin, right: thin };
+  const headFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F4E79' } };
+  const sumFill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEAF1F8' } };
+
+  ws.getCell('A1').value = 'FIM経過表';
+  ws.getCell('A1').font = { bold: true, size: 14 };
+  ws.getCell('B2').value = '患者名';
+  ws.getCell('C2').value = patientName;
+  ws.getCell('B3').value = '入院時FIM運動合計';
+  const adm = parseInt(admissionFim);
+  if (!isNaN(adm)) ws.getCell('C3').value = adm;
+  ['B2', 'B3'].forEach(a => { ws.getCell(a).font = { bold: true }; });
+  ['C2', 'C3'].forEach(a => { ws.getCell(a).border = border; ws.getCell(a).alignment = { horizontal: 'left' }; });
+
+  ['ID', '領域', '項目 ＼ 評価日'].forEach((t, i) => {
+    const c = ws.getCell(5, 1 + i);
+    c.value = t; c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = headFill; c.border = border;
+  });
+  const evc = ws.getCell(6, 3);
+  evc.value = '評価者'; evc.font = { bold: true }; evc.fill = sumFill; evc.border = border;
+  ws.getCell(6, 1).fill = sumFill; ws.getCell(6, 1).border = border;
+  ws.getCell(6, 2).fill = sumFill; ws.getCell(6, 2).border = border;
+
+  allItems.forEach((it, r) => {
+    const row = XLSX_ITEM_ROW + r;
+    ws.getCell(row, 1).value = it.id;
+    ws.getCell(row, 2).value = it.cat;
+    ws.getCell(row, 3).value = it.name;
+    for (let c = 1; c <= 3; c++) ws.getCell(row, c).border = border;
+    ws.getCell(row, 1).alignment = { horizontal: 'center' };
+  });
+
+  const rMotorEnd = XLSX_ITEM_ROW + 12;       // 運動13項目の最終行
+  const rCogStart = rMotorEnd + 1;            // 認知5項目
+  const rCogEnd = XLSX_ITEM_ROW + 17;
+  const rMotor = rCogEnd + 1, rCog = rCogEnd + 2, rTotal = rCogEnd + 3, rGain = rCogEnd + 4;
+  [[rMotor, '運動合計（13項目）'], [rCog, '認知合計（5項目）'], [rTotal, '合計'], [rGain, 'FIM利得（運動）']].forEach(([r, t]) => {
+    const c = ws.getCell(r, 3);
+    c.value = t; c.font = { bold: true };
+    for (let k = 1; k <= 3; k++) { ws.getCell(r, k).fill = sumFill; ws.getCell(r, k).border = border; }
+  });
+
+  cols.forEach((h, i) => {
+    const col = 4 + i;
+    const L = ws.getColumn(col).letter;
+    const dc = ws.getCell(5, col);
+    dc.value = new Date(h.date + 'T00:00:00Z');
+    dc.numFmt = 'yyyy/m/d';
+    dc.font = { bold: true, color: { argb: 'FFFFFFFF' } }; dc.fill = headFill; dc.border = border;
+    dc.alignment = { horizontal: 'center' };
+    const ec = ws.getCell(6, col);
+    ec.value = h.evaluator || ''; ec.fill = sumFill; ec.border = border; ec.alignment = { horizontal: 'center' };
+
+    let motor = 0, cog = 0;
+    allItems.forEach((it, r) => {
+      const v = h.scores[it.id];
+      const c = ws.getCell(XLSX_ITEM_ROW + r, col);
+      c.value = v; c.border = border; c.alignment = { horizontal: 'center' };
+      c.dataValidation = { type: 'whole', operator: 'between', formula1: 1, formula2: 7, allowBlank: false,
+        showErrorMessage: true, errorTitle: 'FIMの点数', error: '1〜7の整数を入れてください。' };
+      if (motorItems.includes(it.id)) motor += v; else cog += v;
+    });
+    const gainBase = !isNaN(adm) ? adm : cols[0].scores && motorItems.reduce((s, id) => s + cols[0].scores[id], 0);
+    const put = (r, formula, result) => {
+      const c = ws.getCell(r, col);
+      c.value = { formula, result }; c.fill = sumFill; c.border = border;
+      c.font = { bold: true }; c.alignment = { horizontal: 'center' };
+    };
+    put(rMotor, `SUM(${L}${XLSX_ITEM_ROW}:${L}${rMotorEnd})`, motor);
+    put(rCog, `SUM(${L}${rCogStart}:${L}${rCogEnd})`, cog);
+    put(rTotal, `${L}${rMotor}+${L}${rCog}`, motor + cog);
+    put(rGain, `${L}${rMotor}-IF(ISNUMBER($C$3),$C$3,$D$${rMotor})`, motor - gainBase);
+    ws.getCell(rGain, col).numFmt = '0;-0;0';
+  });
+
+  const note = ws.getCell(rGain + 2, 1);
+  note.value = '・点数（1〜7）は直接直せます。合計とFIM利得は数式で再計算されます。';
+  const note2 = ws.getCell(rGain + 3, 1);
+  note2.value = '・FIM利得（運動）＝その列の運動合計−入院時FIM運動合計（C3が空欄のときは、いちばん左の評価の運動合計を入院時として計算）。';
+  const note3 = ws.getCell(rGain + 4, 1);
+  note3.value = '・リハツール（reha-tool.jp）のFIM評価ツールの「前回のExcelから続きを入力」で読み込めます。行や列の並びは変えないでください。';
+  [note, note2, note3].forEach(c => { c.font = { size: 9, color: { argb: 'FF666666' } }; });
+
+  let buf;
+  try { buf = await wb.xlsx.writeBuffer(); } catch (e) {
+    alert('Excelの作成に失敗しました。');
+    return;
+  }
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   const url = URL.createObjectURL(blob);
-  
-  let baseName = patientName.trim();
-  if (!baseName) baseName = '無題';
-  const dateStr = evalDate ? evalDate.replace(/-/g, '') : new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const fileName = `${baseName}_${dateStr}.json`;
-  
+  const baseName = patientName || '無題';
   const a = document.createElement('a');
   a.href = url;
-  a.download = fileName;
+  a.download = `${baseName}_FIM経過.xlsx`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  showToast('保存しました');
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+  fimHistory = cols;
+  fimHistoryName = patientName;
+  showToast(`保存しました（${cols.length}回分）`, 3000);
 }
 
 function loadData(event) {
   const file = event.target.files[0];
   if (!file) return;
-  
+  if (/\.json$/i.test(file.name)) loadJsonFile(file, event.target);
+  else loadXlsxFile(file, event.target);
+}
+
+async function loadXlsxFile(file, input) {
+  try {
+    showToast('読み込んでいます…', 3000);
+    await loadExcelJS();
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(await file.arrayBuffer());
+    const ws = wb.getWorksheet(XLSX_SHEET);
+    if (!ws) throw new Error('sheet');
+    const allItems = fimData.flatMap(c => c.items);
+    const cols = [];
+    for (let col = 4; col < 204; col++) {
+      const dv = cellVal(ws.getCell(5, col));
+      if (dv === null || dv === undefined || dv === '') break;
+      const sc = {};
+      allItems.forEach((it, r) => {
+        const n = Number(cellVal(ws.getCell(XLSX_ITEM_ROW + r, col)));
+        sc[it.id] = (Number.isInteger(n) && n >= 1 && n <= 7) ? n : 1;
+      });
+      const ev = cellVal(ws.getCell(6, col));
+      cols.push({ date: normDate(dv), evaluator: ev ? String(ev) : '', scores: sc });
+    }
+    if (!cols.length) throw new Error('empty');
+    const name = cellVal(ws.getCell('C2'));
+    const adm = cellVal(ws.getCell('C3'));
+    const last = cols[cols.length - 1];
+    fimHistory = cols;
+    fimHistoryName = name ? String(name).trim() : '';
+    document.getElementById('patient-name').value = fimHistoryName;
+    document.getElementById('admission-fim').value = (adm === null || adm === undefined || adm === '') ? '' : adm;
+    document.getElementById('evaluator-name').value = last.evaluator;
+    document.getElementById('eval-date').value = todayStr();
+    Object.assign(scores, last.scores);
+    updateScores();
+    renderFIM();
+    trackFim('fim_load');
+    showToast(`${cols.length}回分を読み込みました。最新の点数を入れてあります（評価日は今日）`, 4000);
+  } catch (err) {
+    alert('読み込めませんでした。このツールで保存したExcel（シート名「' + XLSX_SHEET + '」）を選んでください。');
+  }
+  input.value = '';
+}
+
+function loadJsonFile(file, input) {
   const reader = new FileReader();
   reader.onload = function(e) {
     try {
@@ -1299,13 +1495,13 @@ function loadData(event) {
       if (data.evalDate !== undefined) document.getElementById('eval-date').value = data.evalDate;
       if (data.admissionFim !== undefined) document.getElementById('admission-fim').value = data.admissionFim;
       if (data.evaluatorName !== undefined) document.getElementById('evaluator-name').value = data.evaluatorName;
-      
       if (data.scores) {
         for (const [key, value] of Object.entries(data.scores)) {
           scores[key] = value;
         }
       }
-      
+      fimHistory = [];
+      fimHistoryName = '';
       updateScores();
       renderFIM();
       trackFim('fim_load');
@@ -1313,7 +1509,7 @@ function loadData(event) {
     } catch (err) {
       alert('ファイルの読み込みに失敗しました。');
     }
-    event.target.value = '';
+    input.value = '';
   };
   reader.readAsText(file);
 }
@@ -1322,6 +1518,8 @@ function resetAll() {
 if (!confirm('全項目を1点にリセットしますか？')) return;
 trackFim('fim_reset');
 fimData.forEach(cat => cat.items.forEach(item => scores[item.id] = 1));
+fimHistory = [];
+fimHistoryName = '';
 document.getElementById('patient-name').value = '';
 document.getElementById('eval-date').value = new Date().toISOString().split('T')[0];
 document.getElementById('admission-fim').value = '';
