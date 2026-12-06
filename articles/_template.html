@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 =====================================================================
-リハツール 解説記事 雛形（articles/_template.html）  作成: 2026-10-23
+リハツール 解説記事 雛形（articles/_template.html）  作成: 2026-10-23　更新: 2026-12-06（広告をads.jsに・AdSense・冒頭の形・PR表示）
 このファイルは公開しない（noindex・sitemap/一覧に載せない）。新記事はこれをコピーして作る。
 ---------------------------------------------------------------------
 ■ 新記事の手順
@@ -25,7 +25,10 @@
     ツール帯の #1a5c6b、FIMのオレンジ、記事一覧の青#1565c0・オレンジ#b45309 は記事本文には使わない
 ■ 注意
  - 記事ごとの独自 :root は作らない（共通 css/style.css の変数を使う）
- - 広告は記事末尾（参考資料の下・関連記事の上）。評価ツールの入力画面やFIMには置かない
+ - 広告は ads.js の共通タグで、記事の途中（中ほどの見出しの前）と末尾（参考資料の下・関連記事の上）の2か所。
+   rehaAd(PC用, スマホ用, 位置)。広告会社は 'admax'／'adstir'／'imobile'／null。ページごとに入れ替える（広告枠管理表・ads.js冒頭の方針）
+ - 記事の冒頭は「帯＝リハツール｜解説記事の案内だけ」「タイトルは本文の頭に h1.article-title で1回」「タグ→タイトル→対象者・更新日」（_SITE_RULES.md、2026-12-06）
+ - アフィリエイトを置くときは、パンくずの右端に「PRを含みます」、末尾の広告の手前に1つだけ（_SITE_RULES.md、下のコメントの見本を使う）
  - 運営者は匿名。実名・勤務先が分かる表現は入れない
  - 文体は「です・ます」。断定を避け、事実→背景→意味→観察の順
 =====================================================================
@@ -36,6 +39,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow"><!-- 【雛形のみ。実記事ではこの1行を削除】 -->
 <link rel="icon" type="image/png" href="/images/icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8914761943441290" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YJLTBSGZ21"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -184,7 +188,7 @@
 
 <main class="container">
 
-  <div class="breadcrumb">
+  <div class="breadcrumb"><!-- アフィリエイトを置くときだけ、この直後に次の1行を入れる：<span class="ad-no-print pr-mark" style="float:right;font-size:11px;color:#999;margin-left:8px;">PRを含みます</span> -->
     <a href="../index.html">ホーム</a>
     <span>›</span>
     <a href="index.html">解説記事一覧</a>
@@ -196,7 +200,7 @@
   <div class="article-header">
     <span class="article-tag">【制度・政策 / 診療報酬 / 介護報酬 / 臨床 など】</span>
     <span class="article-badge">【2026年○月公開】</span>
-    <h1 class="article-title">【記事タイトル（ヘッダーと同じ）】</h1>
+    <h1 class="article-title">【記事タイトル（titleタグと同じか、少し短く。帯には書かない）】</h1>
     <div class="article-meta">理学療法士・作業療法士・言語聴覚士向け解説</div>
   </div>
 
@@ -224,6 +228,16 @@
 
     <h2 id="sec1">【見出し1：事実】</h2>
     <p>【一次資料の事実。資料名・回・日付を本文に入れる】</p>
+
+    <script src="/ads.js"></script>
+    <!-- 広告：記事中（中ほどの見出しの前）。PC（幅900px以上）は300x250を横に2つ、スマホは1つ。広告会社の組み合わせはページごとに変える -->
+    <div class="ad-no-print" style="margin:24px auto;text-align:center;">
+      <p style="font-size:12px;color:#888;margin:0 0 4px;">広告</p>
+      <div style="display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;">
+        <script>rehaAd('admax', 'imobile', 'mid');</script>
+        <script>rehaAd('adstir', null, 'mid');</script>
+      </div>
+    </div>
 
     <h2 id="sec2">【見出し2：背景・意味】</h2>
     <p>【なぜその資料が出たか。解釈は「と読めます」「ようにも見えます」など断定を避ける】</p>
@@ -268,17 +282,21 @@
 
   </div>
 
-  <!-- 広告：記事末尾（参考資料の下・関連記事の上）。幅900px以上でPC版728x90、未満でスマホ版300x250 -->
-  <div id="ad-slot" style="margin:24px auto;text-align:center;">
+  <!-- アフィリエイトを置くときだけ（1ページ1つ。_SITE_RULES.md「アフィリエイト・PR表示」）。クリックはGA4の aff_click で数える
+  <div class="ad-no-print" style="margin:24px auto 8px;max-width:648px;padding:12px 14px;border:1px solid #e0ddd4;border-radius:8px;font-size:14px;line-height:1.7;text-align:left;background:#fff;">
+    <span style="font-size:11px;color:#888;border:1px solid #ccc;border-radius:3px;padding:0 5px;margin-right:6px;">PR</span>【文脈の一文】
+    <a href="【A8のリンク】" rel="nofollow sponsored" target="_blank" onclick="try{gtag('event','aff_click',{aff_program:'【広告の名前】',aff_creative:'【素材】'})}catch(e){}" style="display:block;margin-top:8px;">【素材（画像またはテキスト）】</a>
+    【A8の計測用の1x1画像】
+  </div>
+  -->
+
+  <!-- 広告：記事末尾（参考資料の下・関連記事の上）。PC（幅900px以上）は300x250を横に2つ、スマホは縦に2つ。タグはads.js -->
+  <div class="ad-no-print" style="margin:24px auto;text-align:center;">
     <p style="font-size:12px;color:#888;margin:0 0 4px;">広告</p>
-    <script>
-    (function(){
-      var pc = window.matchMedia && window.matchMedia('(min-width: 900px)').matches;
-      var src = pc ? 'https://adm.shinobi.jp/s/32592fb8a1f49bdab7a36193600c735f' : 'https://adm.shinobi.jp/s/2b8fba0e703f3e0e28eab6a340b4324b';
-      document.getElementById('ad-slot').style.minHeight = pc ? '90px' : '250px';
-      document.write('<scr' + 'ipt src="' + src + '"></scr' + 'ipt>');
-    })();
-    </script>
+    <div style="display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;">
+      <script>rehaAd('adstir', 'admax', 'end');</script>
+      <script>rehaAd('admax', 'adstir', 'end');</script>
+    </div>
   </div>
 
   <div class="related-tools">
