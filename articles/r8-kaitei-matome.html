@@ -170,6 +170,13 @@
   .tool-desc { font-size: 15px; }
 }
 
+.next-card { display:block; margin:16px 0 8px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:var(--radius); text-decoration:none !important; color:inherit; transition:border-color .15s, background .15s; }
+.next-card:hover { background:var(--accent-light); border-color:var(--accent); }
+.next-card .next-q { display:block; font-size:13px; color:var(--text2); margin-bottom:4px; }
+.next-card .next-title { display:block; font-size:15px; font-weight:700; color:var(--accent); }
+.next-card .next-title::after { content:" →"; }
+.qa-note { font-size:14px; background:var(--accent-light); border-radius:var(--radius); padding:10px 14px; margin:14px 0 0; line-height:1.8; }
+@media screen and (min-width:768px){ .next-card .next-q{font-size:15px;} .next-card .next-title{font-size:17px;} .qa-note{font-size:16px;} }
 </style>
 
 <link rel="canonical" href="https://reha-tool.jp/articles/r8-kaitei-matome.html">
@@ -240,6 +247,7 @@
     <h1 class="article-title">2026年（令和8年）診療報酬改定｜PT・OT・STが押さえるべきリハビリ関連の変更点</h1>
 
     <div class="article-meta">理学療法士・作業療法士・言語聴覚士向け制度解説</div>
+    <p style="font-size:13px;color:var(--text2);margin-top:6px;">最終更新：2026年12月12日（疑義解釈その15〈11月30日〉までを確認して反映）</p>
 
   </div>
 
@@ -294,7 +302,8 @@
 
       </div>
 
-      <a class="change-link" href="bedside-reha-gensam.html">→ ベッドサイドリハ減算の詳細・除外条件はこちら</a>
+      <p class="qa-note"><strong>【疑義解釈その12（9月2日）】</strong>医師の判断で除外する場合の記載は、明細書は毎月、診療録は状態に変化があれば随時、変化がなくても少なくとも月1回でよいとされました。</p>
+      <a class="next-card" href="bedside-reha-gensam.html"><span class="next-q">どこまでが減算？ 記録は毎日必要？</span><span class="next-title">ベッド上リハビリ減算の解説</span></a>
 
     </div>
 
@@ -376,7 +385,8 @@
       早期リハ加算・初期加算は疾患別リハビリ料の対象患者であれば基本的に算定対象になりますが、急性期リハビリテーション加算だけは対象が重症患者に限定されています。
     </div>
 
-    <a class="change-link" href="souki-reha-kazan.html">→ 早期リハビリテーション加算の詳細・転院時の起算日・疑義解釈その6はこちら</a>
+    <p class="qa-note"><strong>【慢性疾患などの除外】</strong>心大血管・脳血管・運動器・呼吸器では、慢性疾患などの患者は、手術・急性増悪がなければ早期リハ加算を算定できません（呼吸器は急性増悪のみ）。初期加算・急性期リハ加算・休日リハ加算も同じで、廃用症候群にはこの除外はありません（留意事項通知 H000〜H003）。</p>
+    <a class="next-card" href="souki-reha-kazan.html"><span class="next-q">転院してきた患者の起算日は？ 慢性疾患の患者でも算定できる？</span><span class="next-title">早期リハビリテーション加算の解説</span></a>
 
 
 
@@ -420,7 +430,8 @@
 
     </div>
 
-    <a class="change-link" href="kyujitsu-reha-kazan.html">→ 休日リハビリテーション加算の詳細・算定判定フローチャートはこちら</a>
+    <a class="next-card" href="kyujitsu-reha-kazan.html"><span class="next-q">対象外になる患者は？ 起算日はいつ？</span><span class="next-title">休日リハビリテーション加算の解説</span></a>
+    <a class="next-card" href="kyujitsu-teikyo-taisei-kazan.html"><span class="next-q">回復期の「休日リハビリテーション提供体制加算（60点）」とは別物？</span><span class="next-title">休日リハビリテーション提供体制加算の解説</span></a>
 
 
 
@@ -526,6 +537,9 @@
 
 
 
+    <p class="qa-note"><strong>【疑義解釈その8（6月17日）】</strong>医師以外の職種が計画書を説明した場合は、説明日・説明者を「診療記録のうち診療録以外の部分」に記載しても差し支えないとされました。回復期リハ病棟などで総合実施計画書の一部として作る摂食嚥下支援計画書は、医師が説明して交付します。</p>
+    <a class="next-card" href="../keikakusho-tool.html"><span class="next-q">PT・OT・STが説明したら、どこに何を書く？</span><span class="next-title">リハビリテーション総合実施計画書 作成ツール（改定点のまとめ付き）</span></a>
+
     <h2>⑤ 看護・多職種協働加算の新設</h2>
 
 
@@ -554,7 +568,8 @@
 
       </div>
 
-      <a class="change-link" href="kangokyodo-kazan.html">→ 看護・多職種協働加算の詳細・リハ職の役割を考える記事はこちら</a>
+      <p class="qa-note"><strong>【疑義解釈その11（7月30日）】</strong>看護職員を含む多職種の数が、1か月を超えない期間に1割以内で一時的に減っても、その都度の届出は不要とされました（看護要員と同じ扱い）。</p>
+      <a class="next-card" href="kangokyodo-kazan.html"><span class="next-q">リハ職は何をする？ 人数が減ったら届出は？</span><span class="next-title">看護・多職種協働加算の解説</span></a>
 
     </div>
 
@@ -584,7 +599,7 @@
 
 </div>
 
-      <a class="change-link" href="minashi-tani.html">→ みなし単位の詳細・レセプト請求の考え方はこちら</a>
+      <a class="next-card" href="minashi-tani.html"><span class="next-q">訓練以外の業務は単位になる？ レセプトはどうする？</span><span class="next-title">みなし単位の解説</span></a>
 
     </div>
 
@@ -634,7 +649,9 @@
 
       </div>
 
-      <a class="change-link" href="jisseki-shisu.html">→ 実績指数の計算式・除外要件・基準値の詳細はこちら</a>
+      <p class="qa-note"><strong>【強化体制加算（80点/日）の要件】</strong>入院料1の届出、実績指数48以上、排尿自立支援加算の届出、直近6か月の自宅退院者の1割以上に退院前訪問指導、の4つです。<br><strong>【疑義解釈その7（5月29日）】</strong>重症患者などでいう「高次脳機能障害」の範囲は、高次脳機能障害者支援法第2条の定義と同じでよいとされました。</p>
+      <a class="next-card" href="jisseki-shisu.html"><span class="next-q">計算式は？ 除外できる患者は？ 強化体制加算の48とは？</span><span class="next-title">実績指数の解説</span></a>
+      <a class="next-card" href="kyujitsu-teikyo-taisei-kazan.html"><span class="next-q">回復期の休日リハ提供体制加算（60点）は、今どの病棟で取れる？</span><span class="next-title">休日リハビリテーション提供体制加算の解説</span></a>
 
     </div>
 
@@ -658,7 +675,7 @@
 
       <tr>
 
-        <td>ベッドサイドリハ</td>
+        <td><a href="bedside-reha-gensam.html">ベッドサイドリハ</a></td>
 
         <td>他動的な訓練のみ→10%減算・1日2単位上限</td>
 
@@ -668,7 +685,7 @@
 
       <tr>
 
-        <td>早期リハ加算</td>
+        <td><a href="souki-reha-kazan.html">早期リハ加算</a></td>
 
         <td>増点・要件整理</td>
 
@@ -678,7 +695,7 @@
 
       <tr>
 
-        <td>休日リハ加算</td>
+        <td><a href="kyujitsu-reha-kazan.html">休日リハ加算</a></td>
 
         <td>新設（25点/単位、入院患者・起算日から30日・土日祝）</td>
 
@@ -688,7 +705,7 @@
 
       <tr>
 
-        <td>リハ計画書</td>
+        <td><a href="../keikakusho-tool.html">リハ計画書</a></td>
 
         <td>説明・署名→多職種説明・記録確認へ</td>
 
@@ -698,7 +715,7 @@
 
       <tr>
 
-        <td>看護・多職種協働加算</td>
+        <td><a href="kangokyodo-kazan.html">看護・多職種協働加算</a></td>
 
         <td>新設</td>
 
@@ -708,7 +725,7 @@
 
       <tr>
 
-        <td>みなし単位</td>
+        <td><a href="minashi-tani.html">みなし単位</a></td>
 
         <td>訓練外業務20分=1単位の整理（請求可否は要確認）</td>
 
@@ -718,7 +735,7 @@
 
       <tr>
 
-        <td>実績指数</td>
+        <td><a href="jisseki-shisu.html">実績指数</a></td>
 
         <td>加点ルール新設・除外要件厳格化・基準値引き上げ（入院料1：42以上）</td>
 
@@ -750,7 +767,7 @@
 
       <strong>この記事の情報について</strong><br>
 
-      本記事は2026年2月13日の中医協答申および厚生労働省公表資料・疑義解釈（その1〜その6）・関連通知の訂正（2026年5月）をもとに作成しています。施行後も追加の疑義解釈が出る可能性があります。算定判断は必ず最新の公式通知を確認してください。
+      本記事は2026年2月13日の中医協答申および厚生労働省公表資料・疑義解釈（その1〜その6、その7〜その15〈2026年11月30日〉のリハ関係の問）・関連通知の訂正（2026年5月）をもとに作成しています。施行後も追加の疑義解釈が出る可能性があります。算定判断は必ず最新の公式通知を確認してください。
 
     </div>
 
