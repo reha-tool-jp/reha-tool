@@ -3,6 +3,7 @@
  *   広告会社：'admax'（忍者AdMax）／'adstir'／'imobile'／null（何も出さない）
  *   位置：'mid'（記事中）／'end'（記事末尾）
  *   幅900px以上はPC用、それ未満はスマホ用のタグを使う。
+ * 2026-12-21からスマホの'admax'はAdStirで出す（下のrehaAd内）。
  * 広告の入れ替え方針：スマホは3つの位置（記事中・末尾の上・末尾の下）に3社を、PCはAdMaxとAdStirの2社を、
  *   ページごとに入れ替えて置く。i-mobileのPC枠は、課金対象が出ない間は使わない（pc側にnullを指定）。
  * このファイルは、広告を置くページより前で、同期的に読み込む（defer・asyncは付けない）。
@@ -36,10 +37,20 @@
     spEnd: { id: 'im-cc6a8c3d983f4df2b0e9ee6bc576cb10', mid: 597416, asid: 1949900 }
   };
 
+  // スマホのAdStir枠は2つ（spMid・spEnd）。1ページで同じ枠を2回使わないよう、使った枠を覚えておく
+  var usedSpAdstir = {};
+
   window.rehaAd = function (pcVendor, spVendor, pos) {
     var vendor = isPc ? pcVendor : spVendor;
     if (!vendor) return;
+    // 2026-12-21：スマホは忍者AdMaxの位置をAdStirに替える（AdMaxの単価が低いため。SHIN了承）
+    if (!isPc && vendor === 'admax') vendor = 'adstir';
     var key = (isPc ? 'pc' : 'sp') + (pos === 'end' ? 'End' : 'Mid');
+    if (!isPc && vendor === 'adstir') {
+      if (usedSpAdstir[key]) key = (key === 'spEnd') ? 'spMid' : 'spEnd';
+      if (usedSpAdstir[key]) return; // 2枠とも使用済みなら何も出さない
+      usedSpAdstir[key] = true;
+    }
     var html = '';
     if (vendor === 'admax') {
       html = '<scr' + 'ipt src="https://adm.shinobi.jp/s/' + ADMAX[key] + '"></scr' + 'ipt>';
