@@ -34,6 +34,7 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{border-bottom:1px solid var(--border);padding:7px 4px;text-align:center}
 th{font-size:.74rem;color:var(--muted);font-weight:500}
 td.m{text-align:left}
+.ref{display:block;font-size:.68rem;color:var(--muted);font-weight:400}
 td.g{background:#e9f1f2;color:var(--primary);font-weight:700;text-align:left;font-size:.8rem}
 td.c{font-family:'DM Mono',monospace;font-weight:500;cursor:pointer;min-width:58px}
 td.c.empty{background:#fdeceb;color:#c9a4a1}
@@ -81,7 +82,7 @@ details ul{margin:8px 0 0 18px;font-size:.8rem;line-height:1.8}
       <button class="btn sub" id="btnClear">全消去</button>
       <span class="note" id="prog" style="align-self:center"></span>
     </div>
-    <div class="note" style="margin-top:8px">セルをタップすると、そこから測定を始められます。記録は、このページを閉じると消えます（保存しません）。</div>
+    <div class="note" style="margin-top:8px">「基準」は、関節可動域表示ならびに測定法（2022年4月改訂）の参考可動域角度です。セルをタップすると、そこから測定を始められます。記録は、このページを閉じると消えます（保存しません）。</div>
   </div>
 
   <div class="card">
@@ -107,26 +108,32 @@ details ul{margin:8px 0 0 18px;font-size:.8rem;line-height:1.8}
 <script>
 (function(){
   'use strict';
-  var GROUPS=[
-    {g:'上肢',rows:[['肩','屈曲'],['肩','伸展'],['肩','外転'],['肩','内転'],['肩','外旋'],['肩','内旋'],['肘','屈曲'],['肘','伸展'],['前腕','回内'],['前腕','回外'],['手','掌屈'],['手','背屈'],['手','橈屈'],['手','尺屈']]},
-    {g:'下肢',rows:[['股','屈曲'],['股','伸展'],['股','外転'],['股','内転'],['股','外旋'],['股','内旋'],['膝','屈曲'],['膝','伸展'],['足','背屈'],['足','底屈']]},
-    /* 体幹・頸部：屈曲・伸展は左右なし（第3要素1）。回旋・側屈は左右別。参考値：頸部 屈曲60 伸展50 回旋60 側屈50／胸腰部 屈曲45 伸展30 回旋40 側屈50 */
-    {g:'体幹・頸部',rows:[['頸部','屈曲',1],['頸部','伸展',1],['頸部','回旋'],['頸部','側屈'],['胸腰部','屈曲',1],['胸腰部','伸展',1],['胸腰部','回旋'],['胸腰部','側屈']]}
-  ];
+  /* 並びは診断書様式（身体障害者手帳「肢体不自由の状況及び所見」）の行の順。様式にない項目は最後の「備考」にまとめる */
   var JNAME={'肩':'肩','肘':'肘','前腕':'前腕','手':'手関節','股':'股関節','膝':'膝','足':'足関節','頸部':'頸','胸腰部':'体幹'};
   var MLAB={'頸部':{'屈曲':'前屈','伸展':'後屈'},'胸腰部':{'屈曲':'前屈','伸展':'後屈'}};
   function mlab(i){ var r=ROWS[i]; return (MLAB[r.j]&&MLAB[r.j][r.m])||r.m; }
-  /* 手指：母指はCM・MP・IP、ほかの4指はMP・PIP・DIP（運動は屈曲・伸展。母指CMは橈側外転・掌側外転） */
-  GROUPS.push({g:'手指（母指）',f:'母指',rows:[['CM','橈側外転'],['CM','掌側外転'],['MP','屈曲'],['MP','伸展'],['IP','屈曲'],['IP','伸展']]});
-  ['示指','中指','環指','小指'].forEach(function(f){
-    GROUPS.push({g:'手指（'+f+'）',f:f,rows:[['MP','屈曲'],['MP','伸展'],['PIP','屈曲'],['PIP','伸展'],['DIP','屈曲'],['DIP','伸展']]});
-  });
+  /* 参考可動域角度：関節可動域表示ならびに測定法（2022年4月改訂、日本リハビリテーション医学会・日本整形外科学会）。頸部の側屈と胸腰部は原本で未確認のため入れていない */
+  var REF={'肩屈曲':180,'肩伸展':50,'肩外転':180,'肩内転':0,'肩外旋':60,'肩内旋':80,'肘屈曲':145,'肘伸展':5,'前腕回内':90,'前腕回外':90,'手掌屈':90,'手背屈':70,'手橈屈':25,'手尺屈':55,
+    '股屈曲':125,'股伸展':15,'股外転':45,'股内転':20,'股外旋':45,'股内旋':45,'膝屈曲':130,'膝伸展':0,'足背屈':20,'足底屈':45,'頸部屈曲':60,'頸部伸展':50,'頸部回旋':60,
+    '母指CM橈側外転':60,'母指CM掌側外転':90,'母指MP屈曲':60,'母指MP伸展':10,'母指IP屈曲':80,'母指IP伸展':10};
+  ['示指','中指','環指','小指'].forEach(function(f){ REF[f+'MP屈曲']=90; REF[f+'MP伸展']=45; REF[f+'PIP屈曲']=100; REF[f+'PIP伸展']=0; REF[f+'DIP屈曲']=80; REF[f+'DIP伸展']=0; });
   var ROWS=[];
-  GROUPS.forEach(function(G){ G.rows.forEach(function(r){
-    if(G.f){ ROWS.push({g:G.g,j:G.f+r[0],m:r[1],f:G.f,hj:r[0]}); JNAME[G.f+r[0]]=G.f+' '+r[0]; }
-    else ROWS.push({g:G.g,j:r[0],m:r[1],ns:r[2]===1});
-  }); });
+  function add(g,j,m,ns,f,hj){ var r={g:g,j:j,m:m,ns:!!ns}; if(f){ r.f=f; r.hj=hj; JNAME[j]=f+' '+hj; } ROWS.push(r); }
+  function addAll(g,list){ list.forEach(function(r){ add(g,r[0],r[1],r[2]); }); }
+  var F5=['母指','示指','中指','環指','小指'];
+  addAll('頸・体幹',[['頸部','屈曲',1],['頸部','伸展',1],['頸部','側屈'],['胸腰部','屈曲',1],['胸腰部','伸展',1],['胸腰部','側屈']]);
+  addAll('肩',[['肩','屈曲'],['肩','伸展'],['肩','外転'],['肩','内転'],['肩','外旋'],['肩','内旋']]);
+  addAll('肘・前腕・手関節',[['肘','屈曲'],['肘','伸展'],['前腕','回外'],['前腕','回内'],['手','掌屈'],['手','背屈']]);
+  F5.forEach(function(f){ add('手指 MP（中手指節）',f+'MP','屈曲',0,f,'MP'); add('手指 MP（中手指節）',f+'MP','伸展',0,f,'MP'); });
+  F5.forEach(function(f){ var h=(f==='母指')?'IP':'PIP'; add('手指 PIP（近位指節。母指はIP）',f+h,'屈曲',0,f,h); add('手指 PIP（近位指節。母指はIP）',f+h,'伸展',0,f,h); });
+  addAll('股',[['股','屈曲'],['股','伸展'],['股','外転'],['股','内転'],['股','外旋'],['股','内旋']]);
+  addAll('膝・足関節',[['膝','屈曲'],['膝','伸展'],['足','底屈'],['足','背屈']]);
+  /* 備考：様式の表にない項目 */
+  var BK='備考（様式にない項目）';
+  addAll(BK,[['頸部','回旋'],['胸腰部','回旋'],['手','橈屈'],['手','尺屈']]);
+  F5.forEach(function(f){ if(f==='母指'){ add(BK,'母指CM','橈側外転',0,f,'CM'); add(BK,'母指CM','掌側外転',0,f,'CM'); } else { add(BK,f+'DIP','屈曲',0,f,'DIP'); add(BK,f+'DIP','伸展',0,f,'DIP'); } });
   var KEYIDX={}; ROWS.forEach(function(r,i){ KEYIDX[r.j+r.m]=i; });
+  function lab(i){ var r=ROWS[i],rf=REF[r.j+r.m]; return JNAME[r.j]+' '+mlab(i)+(rf!==undefined?'<span class="ref">基準 '+rf+'°</span>':''); }
 
   var S={vals:{L:[],R:[]}, cur:{side:'L',idx:0}, undo:[], redo:[], last:null, listening:false, rec:null};
   var $=function(id){return document.getElementById(id);};
@@ -279,7 +286,7 @@ details ul{margin:8px 0 0 18px;font-size:.8rem;line-height:1.8}
         /* 左右なしの項目：値は1つ（左の欄に保存）。左・右・左右差の3列をまとめて表示 */
         if(L!==undefined) filled--; /* 満杯の数え方は左右ありの項目だけに合わせる */
         var cl='c'+(L===undefined?' empty':'')+((S.cur.idx===i)?' cur':'');
-        html+='<tr><td class="m">'+JNAME[r.j]+' '+mlab(i)+'</td><td class="'+cl+'" colspan="3" data-s="L" data-i="'+i+'">'+(L===undefined?'—':L+'°')+'</td></tr>';
+        html+='<tr><td class="m">'+lab(i)+'</td><td class="'+cl+'" colspan="3" data-s="L" data-i="'+i+'">'+(L===undefined?'—':L+'°')+'</td></tr>';
         return;
       }
       if(L!==undefined&&R!==undefined){ var d=Math.abs(L-R); diff=d+'°'; if(d>=10) big=' big'; }
@@ -287,7 +294,7 @@ details ul{margin:8px 0 0 18px;font-size:.8rem;line-height:1.8}
         var cls='c'+(v===undefined?' empty':'')+((S.cur.side===side&&S.cur.idx===i)?' cur':'');
         return '<td class="'+cls+'" data-s="'+side+'" data-i="'+i+'">'+(v===undefined?'—':v+'°')+'</td>';
       }
-      html+='<tr><td class="m">'+JNAME[r.j]+' '+mlab(i)+'</td>'+cell('L',L)+cell('R',R)+'<td class="d'+big+'">'+diff+'</td></tr>';
+      html+='<tr><td class="m">'+lab(i)+'</td>'+cell('L',L)+cell('R',R)+'<td class="d'+big+'">'+diff+'</td></tr>';
     });
     $('tb').innerHTML=html;
     var nsN=0,nsF=0; ROWS.forEach(function(r,i){ if(r.ns){ nsN++; if(getV('L',i)!==undefined) nsF++; } });
