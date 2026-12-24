@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="/images/icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8914761943441290" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJLTBSGZ21"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YJLTBSGZ21');
+</script>
+<title>令和9年度介護報酬改定で訪問リハビリはどう変わる？診療未実施減算の廃止とリハマネ加算の見直し | リハツール</title>
+<meta name="description" content="令和9年度介護報酬改定で訪問リハビリテーションがどう変わるかを、12月22日の審議報告をもとに整理。診療未実施減算の廃止と猶予期間、リハマネジメント加算の要件、同一建物、医師の常勤要件、訪問看護のリハとの違いと利用者負担の比較、いま準備できることまで。単位数は未定です。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="canonical" href="https://reha-tool.jp/articles/houmon-reha-r9-kaitei.html">
+<meta property="og:title" content="令和9年度介護報酬改定で訪問リハビリはどう変わる？診療未実施減算の廃止とリハマネ加算の見直し | リハツール">
+<meta property="og:description" content="令和9年度介護報酬改定で訪問リハビリテーションがどう変わるかを、12月22日の審議報告をもとに整理。診療未実施減算の廃止と猶予期間、リハマネジメント加算の要件、同一建物、医師の常勤要件、訪問看護のリハとの違いと利用者負担の比較、いま準備できることまで。単位数は未定です。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://reha-tool.jp/articles/houmon-reha-r9-kaitei.html">
+<meta property="og:image" content="https://reha-tool.jp/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://reha-tool.jp/img/og-image.png">
+<style>
+.article-tag { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--accent-light); color: var(--accent); font-weight: 700; margin-bottom: 10px; }
+.article-badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--info-light); color: var(--info); font-weight: 700; margin-left: 8px; }
+.article-title { font-size: 21px; font-weight: 700; line-height: 1.5; margin-bottom: 10px; }
+.article-meta { font-size: 12px; color: var(--text3); margin-bottom: 28px; }
+.article-body { color: var(--text); line-height: 1.9; }
+.article-body p { font-size: 15px; margin-bottom: 14px; }
+.article-body p.update-note { font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+.article-body h2 { font-size: 17px; font-weight: 700; color: var(--heading, #1F5C55); margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--accent-light); scroll-margin-top: 70px; }
+.article-body h3 { font-size: 16px; font-weight: 700; color: var(--text); margin: 28px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+.article-body ul, .article-body ol { font-size: 15px; margin: 0 0 14px 1.4em; }
+.article-body li { margin-bottom: 6px; }
+.article-body li > ul, .article-body li > ol { margin: 6px 0 6px 1.2em; }
+.article-body a { color: #2E6F62; word-break: break-word; overflow-wrap: anywhere; }
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; margin: 16px 0 28px; }
+.toc-title { font-size: 13px; font-weight: 700; color: var(--text2); margin-bottom: 6px; }
+.article-body .toc ol { font-size: 14px; margin: 0 0 0 1.3em; }
+.article-body .toc li { margin-bottom: 2px; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.info-box { background: var(--info-light); border-left: 4px solid var(--info); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; margin: 16px 0 24px; font-size: 14px; }
+.info-box .info-title { font-weight: 700; color: var(--info); margin-bottom: 6px; font-size: 13px; }
+.accent-box { background: var(--accent-light); border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; margin: 16px 0 24px; font-size: 14px; }
+.warn-box { background: var(--warn-light); border-left: 4px solid var(--warn); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 16px; margin: 16px 0 24px; font-size: 14px; }
+.warn-box .warn-title { font-weight: 700; color: var(--warn); margin-bottom: 6px; font-size: 13px; }
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; background: var(--surface); border: 1px solid var(--border); }
+.data-table th { background: var(--accent); color: #fff; padding: 10px 12px; text-align: left; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 13px; line-height: 1.7; }
+.data-table tr:last-child td { border-bottom: none; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; }
+.faq-q { font-weight: 700; color: var(--heading, #1F5C55); margin-bottom: 6px; font-size: 14px; }
+.faq-a { font-size: 14px; color: var(--text); }
+.source-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin: 24px 0; font-size: 13px; }
+.source-box .source-title { font-weight: 700; color: var(--text2); margin-bottom: 8px; }
+.source-box ul { font-size: 13px; padding-left: 1.4em; margin: 0; }
+.source-box li { margin-bottom: 4px; color: var(--text2); }
+.related-tools { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--border); }
+.related-title { font-size: 13px; font-weight: 700; color: var(--text2); letter-spacing: 0.08em; margin-bottom: 12px; }
+.tool-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; text-decoration: none; color: inherit; display: block; margin-bottom: 10px; transition: border-color 0.15s; }
+.tool-card:hover { border-color: var(--accent); }
+.tool-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.tool-icon { font-size: 20px; }
+.tool-name { font-size: 14px; font-weight: 700; }
+.tool-desc { font-size: 13px; color: var(--text2); }
+.byline { font-size: 13px; color: var(--text2); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.byline a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.author-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 24px 0; font-size: 14px; color: var(--text2); line-height: 1.8; }
+.author-box a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+/* PC幅：基本CSS（上）は触らず、拡大はここだけに書く */
+@media screen and (min-width: 768px) {
+  .article-tag { font-size: 13px; }
+  .article-badge { font-size: 13px; }
+  .article-title { font-size: 22px; }
+  .article-meta { font-size: 14px; }
+  .article-body p { font-size: 17px; }
+  .article-body p.update-note { font-size: 14px; }
+  .article-body ul, .article-body ol { font-size: 17px; }
+  .article-body h2 { font-size: 18px; }
+  .article-body h3 { font-size: 17px; }
+  .toc-title { font-size: 14px; }
+  .article-body .toc ol { font-size: 15px; }
+  .info-box, .accent-box, .warn-box { font-size: 16px; }
+  .info-box .info-title, .warn-box .warn-title { font-size: 15px; }
+  .data-table { font-size: 15px; }
+  .data-table th { font-size: 14px; }
+  .data-table td { font-size: 15px; }
+  .faq-q, .faq-a { font-size: 16px; }
+  .source-box, .source-box ul { font-size: 15px; }
+  .related-title { font-size: 15px; }
+  .tool-icon { font-size: 22px; }
+  .tool-name { font-size: 16px; }
+  .tool-desc { font-size: 15px; }
+  .byline, .author-box { font-size: 14px; }
+}
+@media screen and (max-width: 600px) {
+  .stack-table thead { display: none; }
+  .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; box-sizing: border-box; }
+  .stack-table tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .stack-table td { border-bottom: none; padding: 3px 12px; }
+  .stack-table td:first-child { font-weight: 700; color: var(--heading, #1F5C55); font-size: 14px; }
+  .stack-table td:not(:first-child)::before { content: attr(data-label) "："; font-weight: 700; color: var(--text2); }
+}
+@media print { .toc { display: none; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "令和9年度介護報酬改定で訪問リハビリはどう変わる？診療未実施減算の廃止とリハマネ加算の見直し",
+  "description": "令和9年度介護報酬改定で訪問リハビリテーションがどう変わるかを、12月22日の審議報告をもとに整理。診療未実施減算の廃止と猶予期間、リハマネジメント加算の要件、同一建物、医師の常勤要件、訪問看護のリハとの違いと利用者負担の比較、いま準備できることまで。単位数は未定です。",
+  "image": "https://reha-tool.jp/img/og-image.png",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "author": {
+    "@type": "Person",
+    "name": "リハ翻訳科",
+    "url": "https://reha-tool.jp/about.html"
+  },
+  "publisher": { "@type": "Organization", "name": "リハツール", "url": "https://reha-tool.jp" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://reha-tool.jp/articles/houmon-reha-r9-kaitei.html" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://reha-tool.jp/" },
+    { "@type": "ListItem", "position": 2, "name": "解説記事一覧", "item": "https://reha-tool.jp/articles/index.html" },
+    { "@type": "ListItem", "position": 3, "name": "訪問リハ 令和9年度改定", "item": "https://reha-tool.jp/articles/houmon-reha-r9-kaitei.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "診療未実施減算は、いつ廃止されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まだ決まっていません。12月22日の審議報告では、適用猶予期間を設けたうえで廃止するとされていますが、期間の長さや終わりの日は書かれていません。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "他院の主治医の情報提供だけで、訪問リハを続けられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "審議報告では、事業所の医師の診療による実施が基本とされました。猶予期間が終わったあとの例外の有無は、まだ示されていません。いま減算で対応している利用者は、事業所の医師の診療をどう組むか、早めに考えておくと安心です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "猶予期間中に、減算とリハマネジメント加算は一緒に算定できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "審議報告では、猶予期間中に診療未実施減算を算定している場合は、リハビリテーションマネジメント加算を算定できないとされています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "事業所の医師の診療は、オンラインでもよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "10月19日の分科会の案には、対面での診療が難しい場合のオンライン診療の明確化が入っていました。ただ、12月22日の審議報告のこの項目には書かれていません。今後の通知などで確認が必要です。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "訪問リハの単位数は上がりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "まだ示されていません。改定率は、報酬改定のみで2年度平均＋3.71％と示されましたが、サービスごとの単位数は、これからの諮問・答申で見えてくる見込みです。"
+      }
+    }
+  ]
+}
+</script>
+<script src="/track-links.js" defer></script>
+</head>
+<body>
+<nav class="global-nav rt-gnav">
+  <div class="nav-container">
+    <a class="rt-gnav-brand" href="/">
+      <img class="rt-gnav-logo" src="/img/rehatool-logo.png" alt="RehaTool">
+      <span class="rt-gnav-ja">リハツール</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#tools">評価ツール</a>
+      <a href="/articles/index.html">解説記事</a>
+      <a href="/about.html">サイトについて</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="site-name">リハツール｜解説記事</div>
+</header>
+
+<main class="container">
+
+  <div class="breadcrumb">
+    <a href="../index.html">ホーム</a>
+    <span>›</span>
+    <a href="index.html">解説記事一覧</a>
+    <span>›</span>
+    訪問リハ 令和9年度改定
+  </div>
+
+  <div class="article-header">
+    <span class="article-tag">介護報酬</span>
+    <span class="article-badge">2026年12月公開</span>
+    <h1 class="article-title">令和9年度介護報酬改定で訪問リハビリはどう変わる？診療未実施減算の廃止とリハマネ加算の見直し</h1>
+    <div class="article-meta">理学療法士・作業療法士・言語聴覚士向け解説</div>
+  </div>
+
+  <div class="article-body">
+
+    <p>令和9年度の介護報酬改定で、訪問リハビリテーションは<strong>「事業所の医師が診る」ことが基本</strong>になります。12月22日の<a href="https://www.mhlw.go.jp/content/12300000/001784307.pdf" target="_blank" rel="noopener">審議報告</a>で、方向がまとまりました。いちばん大きいのは、<strong>診療未実施減算が、猶予期間のあとに廃止される</strong>ことです。</p>
+
+    <div class="warn-box">
+      <div class="warn-title">⚠️ 単位数は、まだ示されていません（2026年12月24日時点）</div>
+      この記事は、審議報告の内容と、いまの単位数・要件を並べて整理したものです。新しい単位数が出たら、ここに追記します。
+    </div>
+
+    <nav class="toc">
+      <p class="toc-title">目次</p>
+      <ol>
+        <li><a href="#sec1">変わること一覧</a></li>
+        <li><a href="#sec2">診療未実施減算の廃止：何が起きる？</a></li>
+        <li><a href="#sec3">リハマネジメント加算：計画書の書き方が変わる</a></li>
+        <li><a href="#sec4">同一建物・退院時共同指導・医師の常勤</a></li>
+        <li><a href="#sec5">訪問看護ステーションのリハと、どう違う？</a></li>
+        <li><a href="#sec6">いまのうちにできること</a></li>
+        <li><a href="#sec7">まだ決まっていないこと</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="sec1">変わること一覧</h2>
+    <div class="table-wrap">
+      <table class="data-table stack-table">
+        <thead><tr><th>項目</th><th>いま</th><th>審議報告（改定後）</th><th>ページ</th></tr></thead>
+        <tbody>
+          <tr><td data-label="項目">事業所の医師の診療</td><td data-label="いま">原則は事業所の医師が診療。やむを得ず診療できない場合は、診療未実施減算（1回50単位）で提供できる</td><td data-label="改定後"><strong>事業所の医師の診療が基本</strong>。減算は、猶予期間を設けたうえで廃止</td><td data-label="ページ">p.39〜40</td></tr>
+          <tr><td data-label="項目">猶予期間中のリハマネ加算</td><td data-label="いま">減算と一緒に算定できる</td><td data-label="改定後"><strong>減算を算定している場合は、算定できない</strong></td><td data-label="ページ">p.40</td></tr>
+          <tr><td data-label="項目">リハマネ加算の要件</td><td data-label="いま">（イ）180単位／月、（ロ）213単位／月。事業所の医師が説明し同意を得ると＋270単位／月</td><td data-label="改定後">リハ会議で居宅での活動・参加の状態を共有し、活動・参加の目標と、ADL・IADL訓練などを含む計画を設定</td><td data-label="ページ">p.39</td></tr>
+          <tr><td data-label="項目">同一建物の利用者</td><td data-label="いま">条件により10％または15％の減算</td><td data-label="改定後">訪問回数に応じた報酬区分を見直すなど、居住の実態に応じた見直し</td><td data-label="ページ">p.55</td></tr>
+          <tr><td data-label="項目">退院時共同指導加算</td><td data-label="いま">病院・診療所からの退院が対象（600単位）</td><td data-label="改定後">老健・介護医療院から退所する人も対象に</td><td data-label="ページ">p.35〜36</td></tr>
+          <tr><td data-label="項目">医師の常勤の時間</td><td data-label="いま">週32時間</td><td data-label="改定後">週31時間</td><td data-label="ページ">p.63</td></tr>
+          <tr><td data-label="項目">処遇改善加算</td><td data-label="いま">1.5％</td><td data-label="改定後">加算率の見直し、区分の集約、一部を基本報酬へ</td><td data-label="ページ">p.14〜15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="update-note">「いま」の単位数は、<a href="https://www.mhlw.go.jp/content/12300000/001760334.pdf" target="_blank" rel="noopener">第271回 介護給付費分科会 資料4</a>のスライド20・30によります。要介護の場合です。介護予防の基本報酬は298単位です。</p>
+
+    <h2 id="sec2">診療未実施減算の廃止：何が起きる？</h2>
+    <h3>いまの減算のしくみ</h3>
+    <p>訪問リハは、事業所の医師が利用者を診て、計画を立て、指示を出すのが原則です。ただ、かかりつけ医が別の医療機関にいて、事業所の医師がやむを得ず診療できない場合は、次の条件で、1回50単位を減らして提供できます。</p>
+    <ol>
+      <li>利用者が、別の医療機関の医師の計画的な医学的管理を受けていて、事業所の医師がその情報提供を受けている</li>
+      <li>別の医療機関の医師が、「適切な研修の修了等」をしている</li>
+      <li>事業所の医師が、その情報をふまえてリハビリテーション計画を作成する</li>
+    </ol>
+    <p>2の研修は、<strong>令和9年3月31日までは猶予</strong>されています。この間は、研修の有無を確認して計画書に書いていれば、減算で提供できます。なお、入院中にリハを受けた人が退院した場合は、その医療機関から情報提供があれば、退院後1か月以内は減算になりません（<a href="https://www.mhlw.go.jp/content/001227724.pdf" target="_blank" rel="noopener">介護保険最新情報Vol.1213</a>の通知）。</p>
+    <div class="warn-box">
+      <div class="warn-title">⚠️ 4月からの扱いに注意</div>
+      研修の猶予は、いまの決まりでは令和9年3月31日で終わります。審議報告には「適用猶予期間を設けた上で」減算を廃止するとありますが、<strong>期間の長さも、いまの研修の猶予とどうつながるかも、書かれていません</strong>。減算で対応している事業所は、答申や通知が出たら、まずここを確認してください。
+    </div>
+
+    <h3>減算を使っている事業所は、なぜ診られないのか</h3>
+    <p>厚労省の資料に、減算を算定している理由を事業所に聞いた調査があります（医療機関104、老健29、複数回答）。いちばん多かったのは、どちらも<strong>「事業所の医師の診療時間の確保が困難」</strong>でした。次に多い選択肢は「外部の主治医からの情報が継続的かつ適切である」です。自由記載には、次のような声がありました。</p>
+    <ul>
+      <li>利用者が外出できず、受診が難しい。交通手段の確保も難しい</li>
+      <li>利用者と医師の日程が合わない</li>
+      <li>利用者が、事業所の医師ではなく、かかりつけ医からの指示を希望した</li>
+      <li>減算が外れると、利用者に自費が発生する</li>
+    </ul>
+    <p class="update-note">出典：<a href="https://www.mhlw.go.jp/content/12300000/001760334.pdf" target="_blank" rel="noopener">第271回 資料4</a> スライド22（令和8年度老人保健健康増進等事業「高齢者の生活期リハビリテーションの実態調査」）。</p>
+    <p>診療未実施減算の算定率は、全算定回数の11.0％です（令和7年、スライド21）。平成31年の20.8％から下がっています。使っている利用者は多くはありませんが、この人たちの診療をどう組むかが、事業所ごとの課題になります。</p>
+
+    <script src="/ads.js"></script>
+    <!-- 広告：記事中 -->
+    <div class="ad-no-print" style="margin:24px auto;text-align:center;">
+      <p style="font-size:12px;color:#888;margin:0 0 4px;">広告</p>
+      <div style="display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;">
+        <script>rehaAd('adstir', 'admax', 'mid');</script>
+        <script>rehaAd('admax', null, 'mid');</script>
+      </div>
+    </div>
+
+    <h2 id="sec3">リハマネジメント加算：計画書の書き方が変わる</h2>
+    <p>リハマネジメント加算は、リハ会議で<strong>「自宅での活動・参加」の状態を共有</strong>し、活動・参加の目標と、それをふまえた<strong>ADL訓練・IADL訓練などを含む計画</strong>を立てることが要件になります（p.39）。</p>
+    <p>背景にあるのは、訪問リハの計画と実施の内容が、筋力増強訓練や歩行訓練に寄っていて、ADL・IADL訓練は一部にとどまっているというデータです（<a href="https://www.mhlw.go.jp/content/12300000/001760334.pdf" target="_blank" rel="noopener">第271回 資料4</a>）。</p>
+    <p>たとえば、「下肢筋力の向上」で終わらせず、「自宅のトイレまで一人で行く」「週1回、近所の店で買い物をする」まで書く、というイメージです（例は運営者によるものです）。</p>
+
+    <h2 id="sec4">同一建物・退院時共同指導・医師の常勤</h2>
+    <ul>
+      <li><strong>同一建物</strong>：訪問回数に応じた報酬区分を見直すなど、サービスにかかる手間や利用者の特性をふまえた見直しをします（p.55）。区分の中身は、まだ示されていません。</li>
+      <li><strong>退院時共同指導加算</strong>：老健や介護医療院から退所する人についても、PT・OT・STなどが退所前カンファレンスに参加して共同指導をすれば、評価の対象になります（p.35〜36）。</li>
+      <li><strong>医師の常勤</strong>：常勤の時間が、診療報酬と同じ週31時間になります（p.63）。</li>
+      <li><strong>処遇改善</strong>：くわしくは<a href="houmon-reha-shogu-kaizen.html">訪問リハの処遇改善加算の記事</a>へ。</li>
+    </ul>
+
+    <h2 id="sec5">訪問看護ステーションのリハと、どう違う？</h2>
+    <p>この改定で気になるのが、訪問看護ステーションのPT・OT・STによる訪問との関係です。10月に案が出たとき、SNSには「訪問看護は指示書だけでよいのに、なぜ訪問リハは診察が基本なのか」という声もありました。</p>
+    <h3>ケアマネジャーは、何で選んでいるか</h3>
+    <p>全日本病院協会の令和3年度の調査に、ケアマネジャーの事業所（368か所）が、片方を選んで提案した理由があります。</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>選んだ理由（複数回答）</th><th>訪問リハ</th><th>訪問看護のリハ職</th></tr></thead>
+        <tbody>
+          <tr><td>提案した時点の状態から、適切と判断</td><td>35.1％</td><td>44.3％</td></tr>
+          <tr><td>医師に指示（書）の発出を頼みやすい</td><td>10.9％</td><td><strong>19.0％</strong></td></tr>
+          <tr><td>頻回の受診の必要がない</td><td>8.7％</td><td><strong>16.3％</strong></td></tr>
+          <tr><td>利用者の経済的な負担が小さい</td><td>11.1％</td><td>13.0％</td></tr>
+          <tr><td>受診している医療機関や、その関連事業所を利用できる</td><td><strong>29.6％</strong></td><td>18.8％</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="update-note">出典：<a href="https://www.ajha.or.jp/voice/pdf/other/220414_2.pdf" target="_blank" rel="noopener">全日本病院協会「地域における訪問看護・リハビリテーションの実態調査研究」報告書</a> 図表59（p.64）。一部の項目を抜粋。</p>
+    <p>どちらも、いちばんの理由は「状態に合うから」です。そのうえで、<strong>医師まわりの手間の少なさ</strong>は、訪問看護のほうが2倍近く選ばれています。また、2つのサービスが対応するニーズや目標に「大きな違いはない」と答えた事業所は168か所で、「違いがある」の133か所より多くなっていました。</p>
+
+    <h3>利用者の負担を並べてみると</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>40分の訪問（1割負担、1単位10円の場合）</th><th>単位数</th><th>自己負担の目安</th></tr></thead>
+        <tbody>
+          <tr><td>訪問リハ（事業所の医師の診療あり）</td><td>308×2＝616</td><td>約616円</td></tr>
+          <tr><td>訪問リハ（<strong>いまの診療未実施減算あり</strong>）</td><td>258×2＝516</td><td><strong>約516円</strong></td></tr>
+          <tr><td>訪問看護ステーションのPT・OT・ST</td><td>294×2＝588</td><td>約588円</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="update-note">要介護の基本報酬だけの比較です。加算、訪問看護の8単位の減算、地域区分は入れていません。訪問看護では、別に、主治医の訪問看護指示書が必要です。訪問看護の単位数は<a href="https://www.mhlw.go.jp/content/12300000/001716095.pdf" target="_blank" rel="noopener">第259回 資料3</a> スライド6。</p>
+    <p>いまは、減算ありの訪問リハがいちばん安くなっています。基本報酬がいまのままなら、減算がなくなったとき、この人たちには<strong>「負担が増える」と「事業所の医師の診療を受ける」が、同時に来る</strong>ことになります。訪問看護への依頼が、さらに増えるかもしれません。</p>
+    <p>ただし、訪問看護のPT・OT・STも、サービスの提供状況などに応じて評価を見直すとされています（p.57）。差がどうなるかは、単位数しだいです。</p>
+
+    <div class="info-box">
+      <div class="info-title">☕ ちょっと、うがった見方</div>
+      ところで、上の表を見て「あれ、減算したほうが安くて選ばれるのでは？」と気づいた人、いませんか。<br>
+      「当事業所は、医師は診ません。そのぶん50単位お安くしております」。そんな<strong>減算セール</strong>で依頼を集める猛者事業所が、現れたりして……。<br>
+      ……と思いきや、通知に書いてあるのは「<strong>やむを得ず</strong>診療できない場合」の例外です。わざと診ないのは、ルール違反になりかねません。しかも猶予期間中は、減算を取るとリハマネ加算も取れなくなります。おすすめは致しません。
+    </div>
+
+    <h3>訪問リハの強みは「医師が関わること」</h3>
+    <p>訪問リハの強みは、医師が関わって計画を立て、会議で見直していくところにあります。訪問診療と訪問リハを一体で行っている事業所からは、今回の見直しを追い風と見る声もあります。</p>
+    <p>ただ、その違いは外から見えにくいものです。ケアマネジャーに「何が違うのか」を分かる言葉で伝えることが、これまで以上に大事になりそうです（運営者の見方です）。</p>
+
+    <h2 id="sec6">いまのうちにできること</h2>
+    <p class="update-note">公式の方針ではなく、審議報告をもとにした運営者の提案です。</p>
+    <ol>
+      <li><strong>減算で対応している利用者を数える</strong>：何人いて、事業所の医師が診られない理由は何か（医師の時間、移動手段、本人の希望）を分けておく。</li>
+      <li><strong>医師の診療枠を相談する</strong>：外来か訪問診療か、月に何枠いるか。医師には、人数を示して早めに相談する。</li>
+      <li><strong>減算とリハマネ加算を一緒に算定している人を確認する</strong>：猶予期間に入ると、どちらかになります。</li>
+      <li><strong>計画書の目標を見直す</strong>：機能の目標だけで終わっていないか。自宅での活動・参加の目標と、ADL・IADL訓練が入っているか。</li>
+      <li><strong>「できること」を伝える</strong>：ケアマネジャーからは、「できないことより、いま何ができるのかを先に教えてほしい」という声もあります。活動・参加の目標は、できることの共有から始まります。</li>
+    </ol>
+
+    <h2 id="sec7">まだ決まっていないこと</h2>
+    <ul>
+      <li>基本報酬と加算の単位数</li>
+      <li>診療未実施減算の猶予期間の長さと、終わったあとの例外の有無</li>
+      <li>事業所の医師の診療に、オンライン診療を使えるか（10月の案にはありましたが、審議報告のこの項目には書かれていません）</li>
+      <li>同一建物の報酬区分の中身</li>
+      <li>施行時期（審議報告には書かれていません）</li>
+    </ul>
+    <p>ほかのサービスも含めた最新の動きは、<a href="r9-kaigo-kaitei-matome.html">令和9年度介護報酬改定まとめ</a>で追っています。</p>
+
+    <h2 id="faq">よくある質問</h2>
+    <div class="faq-item">
+      <div class="faq-q">Q. 診療未実施減算は、いつ廃止されますか？</div>
+      <div class="faq-a">まだ決まっていません。12月22日の審議報告では、適用猶予期間を設けたうえで廃止するとされていますが、期間の長さや終わりの日は書かれていません。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 他院の主治医の情報提供だけで、訪問リハを続けられますか？</div>
+      <div class="faq-a">審議報告では、事業所の医師の診療による実施が基本とされました。猶予期間が終わったあとの例外の有無は、まだ示されていません。いま減算で対応している利用者は、事業所の医師の診療をどう組むか、早めに考えておくと安心です。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 猶予期間中に、減算とリハマネジメント加算は一緒に算定できますか？</div>
+      <div class="faq-a">審議報告では、猶予期間中に診療未実施減算を算定している場合は、リハビリテーションマネジメント加算を算定できないとされています。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 事業所の医師の診療は、オンラインでもよいですか？</div>
+      <div class="faq-a">10月19日の分科会の案には、対面での診療が難しい場合のオンライン診療の明確化が入っていました。ただ、12月22日の審議報告のこの項目には書かれていません。今後の通知などで確認が必要です。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 訪問リハの単位数は上がりますか？</div>
+      <div class="faq-a">まだ示されていません。改定率は、報酬改定のみで2年度平均＋3.71％と示されましたが、サービスごとの単位数は、これからの諮問・答申で見えてくる見込みです。</div>
+    </div>
+
+    <div class="source-box">
+      <p class="source-title">参考・一次ソース</p>
+      <ul>
+        <li>令和9年度介護報酬改定に関する審議報告（令和8年12月22日）。本文のページ番号は、この資料に印字された番号です：<a href="https://www.mhlw.go.jp/content/12300000/001784307.pdf" target="_blank" rel="noopener">mhlw.go.jp</a></li>
+        <li>第271回 介護給付費分科会 資料4（訪問リハビリテーション）：<a href="https://www.mhlw.go.jp/content/12300000/001760334.pdf" target="_blank" rel="noopener">mhlw.go.jp</a></li>
+        <li>第259回 介護給付費分科会 資料3（訪問看護）：<a href="https://www.mhlw.go.jp/content/12300000/001716095.pdf" target="_blank" rel="noopener">mhlw.go.jp</a></li>
+        <li>介護保険最新情報Vol.1213（留意事項通知）：<a href="https://www.mhlw.go.jp/content/001227724.pdf" target="_blank" rel="noopener">mhlw.go.jp</a></li>
+        <li>厚生労働大臣会見概要（令和8年12月23日、改定率）：<a href="https://www.mhlw.go.jp/stf/kaiken/daijin/0000194708_01009.html" target="_blank" rel="noopener">mhlw.go.jp</a></li>
+        <li>全日本病院協会「地域における訪問看護・リハビリテーションの実態調査研究」報告書（令和3年度老人保健健康増進等事業）：<a href="https://www.ajha.or.jp/voice/pdf/other/220414_2.pdf" target="_blank" rel="noopener">ajha.or.jp</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 広告：記事末尾 -->
+  <div class="ad-no-print" style="margin:24px auto;text-align:center;">
+    <p style="font-size:12px;color:#888;margin:0 0 4px;">広告</p>
+    <div style="display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;">
+      <script>rehaAd('admax', 'adstir', 'end');</script>
+      <script>rehaAd('adstir', 'imobile', 'end');</script>
+    </div>
+  </div>
+
+  <div class="related-tools">
+    <div class="related-title">関連ツール・記事</div>
+    <a class="tool-card" href="r9-kaigo-kaitei-matome.html">
+      <div class="tool-card-head"><span class="tool-icon">📄</span><span class="tool-name">令和9年度介護報酬改定まとめ</span></div>
+      <div class="tool-desc">通所リハ・訪問看護・老健なども含めた、審議報告と改定率の整理。</div>
+    </a>
+    <a class="tool-card" href="houmon-reha-shogu-kaizen.html">
+      <div class="tool-card-head"><span class="tool-icon">📄</span><span class="tool-name">訪問リハの処遇改善加算</span></div>
+      <div class="tool-desc">加算率1.5％の実額と、令和9年度改定の論点。</div>
+    </a>
+    <a class="tool-card" href="houmon-reha-station-zokuhou.html">
+      <div class="tool-card-head"><span class="tool-icon">📄</span><span class="tool-name">訪問リハステーション構想はどうなる？</span></div>
+      <div class="tool-desc">骨太方針と審議報告から、5つのルートを整理。</div>
+    </a>
+  </div>
+
+  <div class="author-box">
+    この記事は、理学療法士（臨床25年目・認知症ケア専門士、病院リハビリテーション科長として勤務）が、臨床経験と厚生労働省等の一次資料をもとに執筆・監修しています。<br>
+    経歴の詳細はこちら → <a href="../about.html">運営者について</a>｜<a href="../editorial-policy.html">編集方針</a>
+  </div>
+
+  <footer class="rt-footer rt-footer-v2">
+    <div class="rt-footer-inner">
+      <div class="rt-footer-group">
+        <p class="rt-footer-title">評価ツール</p>
+        <ul>
+          <li><a href="/fim-tool.html">FIM評価ツール</a></li>
+          <li><a href="/bi-tool.html">BI評価ツール</a></li>
+          <li><a href="/walk-tool.html">歩行評価ツール</a></li>
+          <li><a href="/balance-tool.html">バランス評価ツール</a></li>
+          <li><a href="/hdsr-tool.html">HDS-R評価ツール</a></li>
+          <li><a href="/santei-tool.html">算定日数ツール</a></li>
+          <li><a href="/seikatsu-tool.html">生活機能チェック</a></li>
+          <li><a href="/kyoumi-tool.html">興味・関心チェック</a></li>
+          <li><a href="/kihon-checklist.html">基本チェックリスト</a></li>
+          <li><a href="/keikakusho-tool.html">リハ総合実施計画書</a></li>
+        </ul>
+      </div>
+      <div class="rt-footer-group">
+        <p class="rt-footer-title">解説</p>
+        <ul>
+          <li><a href="/articles/index.html#cat-iryo">医療（診療報酬）</a></li>
+          <li><a href="/articles/index.html#cat-kaigo">介護（介護報酬）</a></li>
+          <li><a href="/articles/index.html#cat-other">その他</a></li>
+          <li><a href="/about.html">運営者について</a></li>
+        </ul>
+      </div>
+      <div class="rt-footer-group">
+        <p class="rt-footer-title">サイト情報</p>
+        <ul>
+          <li><a href="/">トップ</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/terms.html">利用規約</a></li>
+          <li><a href="/privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rt-footer-brand">
+      <a class="rt-footer-brand-link" href="/">
+        <img class="rt-footer-logo" src="/img/rehatool-logo.png" alt="RehaTool">
+        <span class="rt-footer-ja">リハツール</span>
+      </a>
+      <p class="rt-footer-tagline">評価ツールと制度解説</p>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
