@@ -148,6 +148,11 @@
   .log-table td:nth-child(4) { grid-column: 3; grid-row: 1; text-align: right; }
 }
 
+.fold { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 12px; padding: 0 14px; }
+.fold summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--accent); padding: 12px 0; }
+.fold[open] { padding-bottom: 10px; }
+.article-body .accent-box ol { margin: 8px 0 0; padding-left: 1.4em; }
+@media screen and (min-width: 768px) { .fold summary { font-size: 16px; } }
 @media print { .toc { display: none; } }
 </style>
 <script type="application/ld+json">
@@ -158,7 +163,7 @@
   "description": "厚労省「医療関係職種の安定的な養成・確保に関する検討会」を、第7回（12/22）の中間とりまとめ（案）まで反映。PT・OT・STにも業務従事者届を整備する案、都道府県の協議会（仮称）、仕事内容の認知度（PT34.9％・OT28.1％・ST20.5％）、資格と処遇、養成校の見通しを、リハ職の目線で解説します。",
   "image": "https://reha-tool.jp/img/og-image.png",
   "datePublished": "2026-11-07",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-25",
   "author": {
     "@type": "Person",
     "name": "リハ翻訳科",
@@ -222,79 +227,57 @@
   </div>
 
   <div class="article-body">
+    <p class="update-note">最終更新：2026年12月25日（第7回・12月22日の中間とりまとめ（案）まで反映。全体を読みやすく組み直しました）</p>
 
-    <p class="update-note">最終更新：2026年12月23日（第7回・12月22日の中間とりまとめ（案）まで反映）</p>
-    <p class="update-note">※新しい会議が開かれるたびに追記します。表の数字は、養成校の表を除き速報値で、後から変わる可能性があります。</p>
-
-    <p>一般の人約4万人への調査で、仕事内容を知っている割合は、看護師74.1％、理学療法士（PT）34.9％、作業療法士（OT）28.1％、言語聴覚士（ST）20.5％でした。</p>
-    <p>医療職約1.2万人への調査（速報値）では、認定・専門資格の取得が「処遇には反映されていない」と答えた割合は、PT72.1％、OT68.4％、ST78.4％で、看護師は35.7％でした。</p>
-    <p>厚労省の検討会（第5回・10月26日）の資料と議事録から、認知度・資格と処遇・養成校・地域の協議の場、委員の意見までを、リハ職の目線で読みます。</p>
+    <p id="now">2040年に向けて、18歳人口は大きく減ります。2021年と比べて4〜5割ほど減る都道府県が、半数近くになる見込みです。医療職の養成校も、定員が埋まりにくくなっています。</p>
+    <p><strong>このままでは、地域の医療を支える人が足りなくなるおそれがある。どう育て、どう働き続けてもらうか。</strong>それを話し合うために、厚労省が2026年5月から開いているのが「医療関係職種の安定的な養成・確保に関する検討会」です。</p>
+    <p>向かっている先は、<strong>都道府県ごとに話し合いの場を作り、人数などのデータを見ながら、計画的に人を確保する</strong>ことです。</p>
 
     <div class="accent-box">
-      <strong>この記事で分かること</strong>
-      <ul>
-        <li>医療職14職種が、一般の人にどれくらい知られているか（PT・OT・STの位置）</li>
-        <li>資格を取ったあと、処遇や働き続ける条件はどうなっているか（医療職約1.2万人の調査）</li>
-        <li>養成校の入学者確保の見通しと、国が示した地域の協議の場（プラットフォーム）の案</li>
-        <li>議事録に出た、PT・OT・ST協会などの委員の意見</li>
-      </ul>
+      <strong>話し合っているのは、大きく4つ</strong>
+      <ol>
+        <li><strong>なる人を増やす</strong>：仕事を知ってもらう。社会人も目指しやすくする</li>
+        <li><strong>育てる場を守る</strong>：養成校がなくなる前に手を打つ</li>
+        <li><strong>辞めずに働けるようにする</strong>：処遇や勤務環境をよくする</li>
+        <li><strong>地域で支える</strong>：都道府県に協議会を作り、データをもとに話し合う</li>
+      </ol>
+      <p style="font-size:12px;margin:8px 0 0;">※この記事の分け方です。検討会の公式な分類ではありません。</p>
+    </div>
+
+    <div class="topic" id="dai7">
+      <p><strong>12月22日の案で、リハ職にいちばん関係すること</strong></p>
+      <p><strong>PT・OT・STも、働いている場所などを国の制度で届け出る対象にする</strong>、という案が出ました（業務従事者届）。いまは対象外です。始まる時期は「早期に」とあるだけで、まだ決まっていません。くわしくは<a href="#sec6">4つ目の話</a>へ。</p>
     </div>
 
     <nav class="toc">
       <p class="toc-title">この記事の目次</p>
       <ol>
-        <li><a href="#now">いまの現在地</a></li>
-        <li><a href="#sec1">この検討会とは</a></li>
-        <li><a href="#sec2">医療職の仕事内容は、どれくらい知られている？</a></li>
-        <li><a href="#sec3">認定・専門資格を取ると、処遇に反映される？</a></li>
-        <li><a href="#sec4">働き続けるために、何が必要とされている？</a></li>
-        <li><a href="#sec5">養成校は、入学者を確保できる見通し？</a></li>
-        <li><a href="#sec7">社会人が参入しやすい養成課程とは？</a></li>
-        <li><a href="#sec6">国が示した論点・案は？</a></li>
-        <li><a href="#giji">委員からは、どんな意見が出た？（議事録）</a></li>
-        <li><a href="#sec8">4つの課題と、まだ決まっていないこと</a></li>
+        <li><a href="#sec2">なる人を増やす</a></li>
+        <li><a href="#sec5">育てる場を守る</a></li>
+        <li><a href="#sec3">辞めずに働けるようにする</a></li>
+        <li><a href="#sec6">地域で支える</a></li>
+        <li><a href="#giji">PT・OT・STの3協会は、何を求めた？</a></li>
+        <li><a href="#sec8">まだ決まっていないこと</a></li>
         <li><a href="#log">会議ログ・更新履歴</a></li>
         <li><a href="#faq">よくある質問</a></li>
       </ol>
     </nav>
 
-    <h2 id="now">いまの現在地（12/23時点）</h2>
-    <p>第5回では、3つの調査結果（多くは速報値）と、地域の協議の場（プラットフォーム）の<strong>案</strong>が示されました。資料上、決定として示されたものはありません。</p>
-    <div class="table-wrap"><table class="data-table stack-table">
-<thead><tr><th>テーマ</th><th>いま示されていること</th><th>どの資料で</th></tr></thead>
-<tbody>
-<tr><td data-label="テーマ">認知度・関心度（一般の人）</td><td data-label="いま示されていること">医療職14職種の仕事内容の認知度と、処遇が同程度の場合の資格取得への関心度（速報値）</td><td data-label="どの資料で">資料3</td></tr>
-<tr><td data-label="テーマ">資格と処遇・働き続ける条件（医療職）</td><td data-label="いま示されていること">資格取得の状況、処遇への影響、継続に必要なこと、ハラスメントの経験（速報値）</td><td data-label="どの資料で">資料2</td></tr>
-<tr><td data-label="テーマ">養成校の入学者確保</td><td data-label="いま示されていること">今後の入学者確保の見通し（回答のあった学校養成所のみの集計）</td><td data-label="どの資料で">資料1</td></tr>
-<tr><td data-label="テーマ">地域の協議の場</td><td data-label="いま示されていること">都道府県にプラットフォームを置く案。第5回では「してはどうか」という論点でした。<strong>第7回の案では、都道府県に協議会（仮称）の設置を進めることが必要、とされています（まだ案です）</strong></td><td data-label="どの資料で">資料1・資料2・資料5</td></tr>
-<tr><td data-label="テーマ">予算</td><td data-label="いま示されていること">令和9年度の概算要求額29億円。<strong>要求の段階で、予算の成立ではありません</strong></td><td data-label="どの資料で">資料1</td></tr>
-<tr><td data-label="テーマ">議事録</td><td data-label="いま示されていること">第5回の議事録は、11月19日に厚労省のページへ掲載されました。委員の意見は、本文の「委員からは、どんな意見が出た？」にまとめました</td><td data-label="どの資料で"><a href="https://www.mhlw.go.jp/stf/shingi2/0000161127_00110.html" target="_blank" rel="noopener">第5回議事録</a></td></tr>
-<tr><td data-label="テーマ">第6回（12/9）</td><td data-label="いま示されていること">都道府県ごとの「確保対策協議会（仮称）」の案、資格取得の調査の表の作り直し（速報値）、養成校での社会人の受け入れ状況。<strong>いずれも案・速報値で、決定ではありません</strong>。議事録は未掲載</td><td data-label="どの資料で"><a href="https://www.mhlw.go.jp/stf/newpage_77937.html" target="_blank" rel="noopener">第6回資料</a></td></tr>
-<tr><td data-label="テーマ">第7回（12/22・書面）</td><td data-label="いま示されていること">中間とりまとめ（案）。協議会（仮称）の設置、PT・OT・STを含む9職種への業務従事者届の整備、社会人が学びやすい養成環境などの方向性。<strong>案で、決定ではありません</strong></td><td data-label="どの資料で"><a href="https://www.mhlw.go.jp/stf/newpage_78276.html" target="_blank" rel="noopener">第7回資料</a></td></tr>
-</tbody></table></div>
-
-    <div class="topic">
-      <ul>
-        <li class="lb"><span class="lbl lbl-case">新しく分かったこと</span>これまで見えなかった、一般の人の認知度・関心度、医療職の処遇や継続条件の数字が、職種別に出ました。</li>
-        <li class="lb"><span class="lbl lbl-field">リハ職に関係すること</span>PT・OT・STの数字が、看護師や全職種と並べて読めるようになりました。</li>
-        <li class="lb"><span class="lbl lbl-tbd">まだ決まっていないこと</span>プラットフォームの設置、養成所の指定の際の意見聴取、概算要求。</li>
-      </ul>
-    </div>
-
-    <h2 id="sec1">この検討会とは</h2>
-    <p>正式名称は「医療関係職種の安定的な養成・確保に関する検討会」で、厚労省の医政局が開いています。開催要綱には、18歳人口の減少で養成校の定員充足率が近年低下傾向にあることや、地域によって状況が大きく異なることが、目的として書かれています。検討事項は「地域において必要な医療関係職種を安定的に養成・確保するための方策」です。</p>
-    <p>議事、資料、議事録は、特段の事情がなければ公開とされています（要綱）。開催状況は、下の会議ログのとおりです。この検討会の位置づけは、<a href="toukatsu-chosei-shitsu.html" target="_blank" rel="noopener">リハビリテーション統括調整室とは何か</a>の記事でも触れています。</p>
-
-    <h2 id="sec2">医療職の仕事内容は、どれくらい知られている？</h2>
-    <p>第5回の資料3は、医療資格を持たない20歳以上の一般の人40,520名（Web調査、2026年9月18〜25日、速報値）に、医療職14職種の認知度と、資格取得への関心度を聞いた結果です。</p>
+    <h2 id="sec2">1. なる人を増やす：PTへの関心は14職種で1位。でも、仕事を知る人は3人に1人</h2>
+    <p>若い人が減っていくなら、仕事を知ってもらい、社会人からも来てもらう必要があります。そこで厚労省は、医療の資格を持たない一般の人、約4万人に聞きました。</p>
     <div class="bars">
-      <div class="bars-title">仕事内容を知っている割合（「仕事内容までよく知っている」＋「名称とおおよその仕事内容を知っている」）</div>
-      <div class="bar-row"><span class="bar-label">看護師</span><span class="bar-track"><span class="bar-fill b-ns" style="width:74.1%"></span></span><span class="bar-val">74.1％</span></div><div class="bar-row"><span class="bar-label">理学療法士</span><span class="bar-track"><span class="bar-fill " style="width:34.9%"></span></span><span class="bar-val">34.9％</span></div><div class="bar-row"><span class="bar-label">作業療法士</span><span class="bar-track"><span class="bar-fill " style="width:28.1%"></span></span><span class="bar-val">28.1％</span></div><div class="bar-row"><span class="bar-label">言語聴覚士</span><span class="bar-track"><span class="bar-fill " style="width:20.5%"></span></span><span class="bar-val">20.5％</span></div>
+      <div class="bars-title">仕事内容を知っている人の割合</div>
+      <div class="bar-row"><span class="bar-label">理学療法士</span><span class="bar-track"><span class="bar-fill" style="width:34.9%"></span></span><span class="bar-val">34.9％</span></div><div class="bar-row"><span class="bar-label">作業療法士</span><span class="bar-track"><span class="bar-fill" style="width:28.1%"></span></span><span class="bar-val">28.1％</span></div><div class="bar-row"><span class="bar-label">言語聴覚士</span><span class="bar-track"><span class="bar-fill" style="width:20.5%"></span></span><span class="bar-val">20.5％</span></div><div class="bar-row"><span class="bar-label">看護師</span><span class="bar-track"><span class="bar-fill b-ns" style="width:74.1%"></span></span><span class="bar-val">74.1％</span></div>
     </div>
-    <p class="table-note">出典：第5回 資料3 p.7（PDF8枚目）。調査対象：医療関係職種の資格を持たない20歳以上の男女40,520名。速報値。2つの回答の合計は、この記事での計算です。</p>
-
-    <p>14職種の認知度と関心度は、次のとおりです。関心度は「処遇が他産業と同程度であるとした場合の資格取得への関心度」で、「非常に関心がある」と「やや関心がある」の合計です。</p>
-    <div class="table-wrap"><table class="data-table tbl14">
+    <p>PT・OT・STとも、看護師の半分以下です。STは、46.3％が「知らない」と答えました。</p>
+    <p>ところが、「処遇がほかの産業と同じくらいなら、資格を取ることに関心がある」と答えた人は、<strong>PTが19.8％で14職種の1位、OTが19.3％で2位</strong>でした。STは17.2％、看護師は17.3％です。</p>
+    <p>知られてはいないけれど、関心では負けていない。<strong>仕事の中身を伝える余地が、まだ大きい</strong>と読めます（運営者の見方）。ただし「処遇がほかの産業と同じくらいなら」という条件つきの数字です。</p>
+    <h3 id="sec7">社会人は「働きながら学びたい」。でも、通える学校が少ない</h3>
+    <p>関心のある社会人のうち、<strong>75.1％</strong>が「働きながら学べる課程」を希望しました。一方、夜間・土日・短時間などの通いやすい形を設けている養成校は、<strong>3％</strong>です。</p>
+    <p>そこで国の案は、すでに取った単位を認めて授業を減らすこと（履修免除）、オンデマンドなどの遠隔授業、働きながら受けやすい形の検討を進める、としています。</p>
+    <p class="table-note" style="margin-top:0;">出典：第5回 <a href="https://www.mhlw.go.jp/content/10800000/001762756.pdf" target="_blank" rel="noopener">資料3</a> p.7・p.10・p.11（一般の人40,520名、Web調査、2026年9月、速報値。受講の希望は、関心のある1,400名の回答）、第7回 <a href="https://www.mhlw.go.jp/content/10800000/001784421.pdf" target="_blank" rel="noopener">資料1</a> p.18。割合は2つの回答を足した、この記事での計算です。知っている割合と関心の割合は別の質問なので、数字の大小は比べられません。</p>
+    <details class="fold"><summary>14職種の表を見る</summary>
+<div class="table-wrap"><table class="data-table tbl14">
 <thead><tr><th>職種</th><th>仕事内容を知っている</th><th>知らない</th><th>関心がある</th></tr></thead>
 <tbody>
 <tr><td data-label="職種">看護師</td><td data-label="仕事内容を知っている">74.1％</td><td data-label="知らない">7.9％</td><td data-label="関心がある">17.3％</td></tr>
@@ -312,97 +295,32 @@
 <tr><td data-label="職種">歯科衛生士</td><td data-label="仕事内容を知っている">57.5％</td><td data-label="知らない">10.1％</td><td data-label="関心がある">14.5％</td></tr>
 <tr><td data-label="職種">歯科技工士</td><td data-label="仕事内容を知っている">40.1％</td><td data-label="知らない">22.4％</td><td data-label="関心がある">14.3％</td></tr>
 </tbody></table></div>
-    <p class="table-note">出典：第5回 資料3 p.7・p.10（PDF8・11枚目）。調査対象：資格を持たない20歳以上の男女40,520名（単一回答）。速報値。「知っている」「関心がある」は、2つの回答の合計（この記事での計算）。職種の並びは資料のままです。「名称のみ知っている」は表に載せていないため、各行の合計は100％になりません。回答者の年齢は20〜69歳です。</p>
+    </details>
+    <details class="fold"><summary>社会人が、資格を取るのをあきらめた理由</summary>
+      <p>一般の社会人の16.5％（約6人に1人）が、医療職の資格を取ることを考えた経験がありました。やめた理由は、「学費負担が大きい」37.1％、「仕事との両立が難しい」33.4％、「年齢面に不安がある」28.1％の順です（複数回答、第5回 資料3 p.8〜9）。</p><p>学校側の調査では、社会人専用の課程・学級を設けているのは、PTで2.5％でした（第6回 資料3）。</p>
+    </details>
 
-    <p>仕事内容を知っている割合は、看護師が74.1％でした。PTは34.9％、OTは28.1％、STは20.5％で、STは「知らない」が46.3％でした。一方、関心度は全14職種が14〜20％のあいだで、PTが19.8％で1位、OTが19.3％で2位、臨床検査技師が18.8％で3位でした。看護師は17.3％で6位、STは17.2％で7位です。</p>
-    <p class="takeaway"><b>読み取れること</b>仕事内容を知っている人は、PT・OT・STとも看護師の半分以下です。ただし関心度は全14職種が14〜20％の範囲で、職種による差は大きくありません。認知度と関心度は別の尺度なので、数字の大小を直接比べることはできません。</p>
-
-    <h2 id="sec3">認定・専門資格を取ると、処遇に反映される？</h2>
-    <p>ここまでは、外から見た職種の姿でした。次は、資格を取った人自身の回答です。</p>
-    <p>資料2は、全国の医療関係職種の有資格者12,042名（有効回答数）への調査です（Web調査、2026年9月4〜25日、速報値）。この節の「資格」は、国家資格ではなく、資料2の表題にある「認定・専門資格」です（第6回の資料で、職能団体・関連学会の資格を含むと注記されました）。</p>
-    <p>資料では、資格取得の処遇への影響について、「処遇には反映されていない」が高い割合を占めているとされています。この割合は、看護師が35.7％、PTが72.1％、OTが68.4％、STが78.4％で、全職種では62.7％でした。その前に、取得状況から見ます。</p>
-    <h3>認定・専門資格の取得状況</h3>
-    <div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>取得している</th><th>取得に向けて受講・申請中</th><th>取得を具体的に検討している</th><th>関心はあるが具体的には検討していない</th></tr></thead><tbody>
-<tr><td data-label="職種">理学療法士</td><td data-label="取得している">46.5％</td><td data-label="取得に向けて受講・申請中">10.5％</td><td data-label="取得を具体的に検討している">4.5％</td><td data-label="関心はあるが具体的には検討していない">19.2％</td></tr>
-<tr><td data-label="職種">作業療法士</td><td data-label="取得している">21.6％</td><td data-label="取得に向けて受講・申請中">11.5％</td><td data-label="取得を具体的に検討している">5.4％</td><td data-label="関心はあるが具体的には検討していない">29.7％</td></tr>
-<tr><td data-label="職種">言語聴覚士</td><td data-label="取得している">30.9％</td><td data-label="取得に向けて受講・申請中">6.1％</td><td data-label="取得を具体的に検討している">5.5％</td><td data-label="関心はあるが具体的には検討していない">33.5％</td></tr>
-<tr><td data-label="職種">看護師</td><td data-label="取得している">64.6％</td><td data-label="取得に向けて受講・申請中">0.9％</td><td data-label="取得を具体的に検討している">1.8％</td><td data-label="関心はあるが具体的には検討していない">9.6％</td></tr>
-<tr><td data-label="職種">全職種</td><td data-label="取得している">47.2％</td><td data-label="取得に向けて受講・申請中">7.3％</td><td data-label="取得を具体的に検討している">5.2％</td><td data-label="関心はあるが具体的には検討していない">18.9％</td></tr>
-</tbody></table></div>
-    <p class="table-note">出典：第6回 資料2 p.8「認定・専門資格の取得状況」（第5回 資料2の一部改）。調査対象：医療関係職種の有資格者（回答数 全職種11,902名、PT1,972名）。速報値。資格には、職能団体や関連学会の資格が含まれます（資料の注記）。</p>
-    <p>第6回（12/9）で、同じ調査の表が作り直されました（第5回資料の一部改、まだ速報値）。PTの「取得している」は、第5回の50.5％から46.5％に変わっています。資格には、職能団体や関連学会の資格が含まれます。</p>
-    <p>取得の壁は、PTで「研修に参加する時間の確保」72.6％、「受講料・受験料・更新料などの費用」71.1％と、どちらも7割を超えました。取得後に「専門的・高度な業務を担当するようになった」は、PTで26.4％です。</p>
-    <p class="table-note" style="margin-top:0;">出典：第6回 資料2 p.10〜11。速報値。</p>
-
-    <div class="info-box">
-      <div class="info-title">💡 現場から見ると</div>
-      運営者（PT）の実感としては、PTの約半数（46.5％）が取得しているのは、思ったより高い数字でした。第6回の資料では、この資格に職能団体・関連学会の資格を含む、と注記されました。
+    <h2 id="sec5">2. 育てる場を守る：OT・STは、回答した養成校の約3割が「すでに深刻」</h2>
+    <p>なりたい人がいても、育てる学校がなければ増えません。その学校が、先に苦しくなっています。</p>
+    <div class="bars">
+      <div class="bars-title">入学者の確保が「すでに深刻な状況」と答えた養成校</div>
+      <div class="bar-row"><span class="bar-label">理学療法士</span><span class="bar-track"><span class="bar-fill" style="width:18.9%"></span></span><span class="bar-val">18.9％</span></div><div class="bar-row"><span class="bar-label">作業療法士</span><span class="bar-track"><span class="bar-fill" style="width:30.9%"></span></span><span class="bar-val">30.9％</span></div><div class="bar-row"><span class="bar-label">言語聴覚士</span><span class="bar-track"><span class="bar-fill" style="width:33.3%"></span></span><span class="bar-val">33.3％</span></div><div class="bar-row"><span class="bar-label">看護師</span><span class="bar-track"><span class="bar-fill b-ns" style="width:25.5%"></span></span><span class="bar-val">25.5％</span></div>
     </div>
-
-    <h3>資格取得の処遇への影響</h3>
-    <div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>処遇には反映されていない</th><th>資格手当・専門手当が支給されている</th><th>配置・担当業務に活かされる</th></tr></thead><tbody>
-<tr><td data-label="職種">理学療法士</td><td data-label="処遇には反映されていない">72.1％</td><td data-label="資格手当・専門手当が支給されている">11.2％</td><td data-label="配置・担当業務に活かされる">12.1％</td></tr>
-<tr><td data-label="職種">作業療法士</td><td data-label="処遇には反映されていない">68.4％</td><td data-label="資格手当・専門手当が支給されている">11.6％</td><td data-label="配置・担当業務に活かされる">8.0％</td></tr>
-<tr><td data-label="職種">言語聴覚士</td><td data-label="処遇には反映されていない">78.4％</td><td data-label="資格手当・専門手当が支給されている">12.5％</td><td data-label="配置・担当業務に活かされる">1.1％</td></tr>
-<tr><td data-label="職種">看護師</td><td data-label="処遇には反映されていない">35.7％</td><td data-label="資格手当・専門手当が支給されている">41.2％</td><td data-label="配置・担当業務に活かされる">28.1％</td></tr>
-<tr><td data-label="職種">全職種</td><td data-label="処遇には反映されていない">62.7％</td><td data-label="資格手当・専門手当が支給されている">16.1％</td><td data-label="配置・担当業務に活かされる">18.3％</td></tr>
+    <p>定員がどれだけ埋まっているかを見ても、令和6年度はPT87.8％に対して、<strong>OTは66.5％、STは72.9％</strong>です（看護師は89.6％）。同じリハ職でも、OTとSTのほうが厳しい状況です。</p>
+    <p>国の案は、<strong>課程の廃止が決まる前の段階から</strong>、都道府県の協議会で学校どうしの連携や再編を検討することが重要だ、としています。ST協会も、第5回で同じ趣旨のことを求めていました。</p>
+    <p>養成校が減ると、地元で育って地元で働く人も減りかねません。求人を出しても人が来ない、という現場の悩みともつながる話です（運営者の見方）。</p>
+    <p class="table-note" style="margin-top:0;">出典：第5回 <a href="https://www.mhlw.go.jp/content/10800000/001762855.pdf" target="_blank" rel="noopener">資料1</a> p.8（定員充足率）・p.22（回答した学校のみの集計：PT196校、OT139校、ST48校、看護師581校。STは校数が少ない点に注意）、第7回 <a href="https://www.mhlw.go.jp/content/10800000/001784421.pdf" target="_blank" rel="noopener">資料1</a> p.7〜8。</p>
+    <details class="fold"><summary>入学者確保の見通しの表を見る</summary>
+<div class="table-wrap"><table class="data-table stack-table">
+<thead><tr><th>職種</th><th>回答校数</th><th>10年以上継続可能</th><th>5〜10年は継続可能</th><th>3〜5年は継続可能</th><th>3年以内に困難になる可能性</th><th>すでに深刻な状況</th><th>判断が難しい</th></tr></thead><tbody>
+<tr><td data-label="職種">理学療法士</td><td data-label="回答校数">196</td><td data-label="10年以上継続可能">28.1％</td><td data-label="5〜10年は継続可能">14.8％</td><td data-label="3〜5年は継続可能">13.3％</td><td data-label="3年以内に困難になる可能性">8.2％</td><td data-label="すでに深刻な状況">18.9％</td><td data-label="判断が難しい">16.8％</td></tr>
+<tr><td data-label="職種">作業療法士</td><td data-label="回答校数">139</td><td data-label="10年以上継続可能">21.6％</td><td data-label="5〜10年は継続可能">9.4％</td><td data-label="3〜5年は継続可能">8.6％</td><td data-label="3年以内に困難になる可能性">10.8％</td><td data-label="すでに深刻な状況">30.9％</td><td data-label="判断が難しい">18.7％</td></tr>
+<tr><td data-label="職種">言語聴覚士</td><td data-label="回答校数">48</td><td data-label="10年以上継続可能">12.5％</td><td data-label="5〜10年は継続可能">18.8％</td><td data-label="3〜5年は継続可能">8.3％</td><td data-label="3年以内に困難になる可能性">8.3％</td><td data-label="すでに深刻な状況">33.3％</td><td data-label="判断が難しい">18.8％</td></tr>
+<tr><td data-label="職種">看護師</td><td data-label="回答校数">581</td><td data-label="10年以上継続可能">21.9％</td><td data-label="5〜10年は継続可能">12.2％</td><td data-label="3〜5年は継続可能">11.5％</td><td data-label="3年以内に困難になる可能性">8.3％</td><td data-label="すでに深刻な状況">25.5％</td><td data-label="判断が難しい">20.7％</td></tr>
+<tr><td data-label="職種">全職種</td><td data-label="回答校数">1,332</td><td data-label="10年以上継続可能">23.5％</td><td data-label="5〜10年は継続可能">13.5％</td><td data-label="3〜5年は継続可能">11.2％</td><td data-label="3年以内に困難になる可能性">8.4％</td><td data-label="すでに深刻な状況">23.6％</td><td data-label="判断が難しい">19.7％</td></tr>
 </tbody></table></div>
-    <p class="table-note">出典：第5回 資料2 p.13（PDF14枚目）「資格取得の処遇への影響」。複数回答。速報値。設問ごとに回答数が異なり、複数回答の表の回答数は延べ数です。調査は各職能団体を通じて会員に行われました（資料3の調査概要）。回答者は、看護師1,349名、PT1,972名、OT2,077名、ST379名などで（資料3 p.16）、「全職種」の行は回答者の職種構成に左右されます。</p>
-    <h3>資格を取ったあとの変化</h3>
-    <div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>より専門的・高度な業務を担当するようになった</th><th>昇給（資格手当）につながった</th><th>昇進・昇格につながった</th><th>特に影響はなかった</th></tr></thead><tbody>
-<tr><td data-label="職種">理学療法士</td><td data-label="より専門的・高度な業務を担当するようになった">29.0％</td><td data-label="昇給（資格手当）につながった">9.4％</td><td data-label="昇進・昇格につながった">5.6％</td><td data-label="特に影響はなかった">29.2％</td></tr>
-<tr><td data-label="職種">作業療法士</td><td data-label="より専門的・高度な業務を担当するようになった">27.1％</td><td data-label="昇給（資格手当）につながった">9.8％</td><td data-label="昇進・昇格につながった">7.6％</td><td data-label="特に影響はなかった">23.6％</td></tr>
-<tr><td data-label="職種">言語聴覚士</td><td data-label="より専門的・高度な業務を担当するようになった">20.5％</td><td data-label="昇給（資格手当）につながった">6.8％</td><td data-label="昇進・昇格につながった">6.8％</td><td data-label="特に影響はなかった">30.7％</td></tr>
-<tr><td data-label="職種">看護師</td><td data-label="より専門的・高度な業務を担当するようになった">64.8％</td><td data-label="昇給（資格手当）につながった">26.9％</td><td data-label="昇進・昇格につながった">30.1％</td><td data-label="特に影響はなかった">3.6％</td></tr>
-<tr><td data-label="職種">全職種</td><td data-label="より専門的・高度な業務を担当するようになった">42.1％</td><td data-label="昇給（資格手当）につながった">12.0％</td><td data-label="昇進・昇格につながった">11.1％</td><td data-label="特に影響はなかった">21.4％</td></tr>
-</tbody></table></div>
-    <p class="table-note">出典：第5回 資料2 p.12（PDF13枚目）「資格取得によるキャリアへの影響」。複数回答。速報値。</p>
+    </details>
 
-    <p class="takeaway"><b>読み取れること</b>認定・専門資格を取得している人は、PTで約半数（第6回の表で46.5％）でした。「処遇には反映されていない」は、PT・OT・STで7割前後（68.4〜78.4％）、看護師は35.7％でした。昇給（資格手当）につながったのは、PT9.4％、OT9.8％、ST6.8％、看護師26.9％でした。設問ごとに回答者が異なるため、取得率と「反映されていない」の割合を掛け合わせて読むことはできません。</p>
-
-    <div class="info-box">
-      <div class="info-title">💡 評価する側（リハ科長）から見ると</div>
-      <p>この表は、資格を取った人の処遇が変わったかどうかを聞いたものです。データに残るのは「資格の有無」や「手当の有無」なので、「資格を取れば処遇が上がる」「資格を取っても上がりにくい」と、資格を中心に考えがちです。ただ、評価する側の私は、資格そのものを評価の対象にはしていません。</p>
-      <p>前提として、看護師は、認定資格が診療報酬の算定要件になる場面があり、個人の努力が点数や手当につながりやすい面があります。一方、PT・OT・STは、基本的に、18単位を提供すれば誰がやっても同じ点数です。これは個人の努力ではどうにもならない、制度全体の話です。</p>
-      <p>だからこそ、点数に出ない部分で何を見ているかが大事になります。私が見ているのは、自分の仕事に誠実に向き合い、自分から良くなろうとしているかという姿勢や人柄です。資格は、その姿勢が形になった「証」の一つです。資格がなくても、同じように頑張っている人は、同じように評価します。</p>
-      <p>資格が先に来るのではなく、取ろうとする前の過程や姿勢が大事だと考えています。その中身は数字になりにくく、データには出ません。</p>
-      <p>※サイト運営者個人の見方です。勤務先や他の施設の方針を示すものではありません。</p>
-    </div>
-
-    <h2 id="sec4">働き続けるために、何が必要とされている？</h2>
-    <p>同じ医療職調査で、「現在の職種を継続するために必要なこと」を複数回答で聞いています。資料2の論点では、給与・処遇の改善とともに、業務量・責任の調整や、希望に合う勤務時間・勤務日数などが挙げられ、「勤務環境が職場定着に大きく影響していることがうかがわれる」とされています。</p>
-    <div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>給与・処遇の改善</th><th>希望に合う勤務時間・勤務日数</th><th>業務量・責任の調整</th><th>短時間勤務・柔軟な働き方</th></tr></thead><tbody>
-<tr><td data-label="職種">理学療法士</td><td data-label="給与・処遇の改善">84.0％</td><td data-label="希望に合う勤務時間・勤務日数">53.4％</td><td data-label="業務量・責任の調整">53.3％</td><td data-label="短時間勤務・柔軟な働き方">33.6％</td></tr>
-<tr><td data-label="職種">作業療法士</td><td data-label="給与・処遇の改善">78.6％</td><td data-label="希望に合う勤務時間・勤務日数">60.2％</td><td data-label="業務量・責任の調整">56.0％</td><td data-label="短時間勤務・柔軟な働き方">40.2％</td></tr>
-<tr><td data-label="職種">言語聴覚士</td><td data-label="給与・処遇の改善">82.4％</td><td data-label="希望に合う勤務時間・勤務日数">66.0％</td><td data-label="業務量・責任の調整">57.0％</td><td data-label="短時間勤務・柔軟な働き方">46.7％</td></tr>
-<tr><td data-label="職種">看護師</td><td data-label="給与・処遇の改善">78.0％</td><td data-label="希望に合う勤務時間・勤務日数">69.0％</td><td data-label="業務量・責任の調整">64.5％</td><td data-label="短時間勤務・柔軟な働き方">47.6％</td></tr>
-<tr><td data-label="職種">全職種</td><td data-label="給与・処遇の改善">77.6％</td><td data-label="希望に合う勤務時間・勤務日数">57.4％</td><td data-label="業務量・責任の調整">51.8％</td><td data-label="短時間勤務・柔軟な働き方">38.7％</td></tr>
-</tbody></table></div>
-    <p class="table-note">出典：第5回 資料2 p.6（PDF7枚目）「職種の継続」。複数回答。速報値。資料には、ほかにも項目があります。</p>
-    <p>「給与・処遇の改善」は、PTが84.0％と、表の職種の中でいちばん高く、STが82.4％、OTが78.6％、看護師が78.0％でした。「希望に合う勤務時間・勤務日数」「業務量・責任の調整」は、表の職種の中では看護師が最も高い割合でした（それぞれ69.0％、64.5％）。</p>
-
-    <h3>ハラスメントの経験</h3>
-    <p>ハラスメントについては、「自分が受けた」「他の職員が受けたのを見聞きした」「両方ある」の3つの回答を合計した割合を、下の表にしました（原表の足し算で、この記事での計算です）。</p>
-    <div class="table-wrap"><table class="data-table stack-table">
-<thead><tr><th>職種</th><th>パワハラ（受けた＋見聞きした）</th><th>セクハラ（受けた＋見聞きした）</th><th>カスハラ（受けた＋見聞きした）</th></tr></thead><tbody>
-<tr><td data-label="職種">看護師</td><td data-label="パワハラ">73.8％</td><td data-label="セクハラ">44.1％</td><td data-label="カスハラ">73.6％</td></tr>
-<tr><td data-label="職種">臨床工学技士</td><td data-label="パワハラ">64.6％</td><td data-label="セクハラ">39.3％</td><td data-label="カスハラ">50.6％</td></tr>
-<tr><td data-label="職種">理学療法士</td><td data-label="パワハラ">57.2％</td><td data-label="セクハラ">38.2％</td><td data-label="カスハラ">62.3％</td></tr>
-<tr><td data-label="職種">作業療法士</td><td data-label="パワハラ">54.0％</td><td data-label="セクハラ">37.1％</td><td data-label="カスハラ">56.8％</td></tr>
-<tr><td data-label="職種">言語聴覚士</td><td data-label="パワハラ">60.7％</td><td data-label="セクハラ">37.3％</td><td data-label="カスハラ">62.7％</td></tr>
-<tr><td data-label="職種">全職種</td><td data-label="パワハラ">60.8％</td><td data-label="セクハラ">35.3％</td><td data-label="カスハラ">56.7％</td></tr>
-</tbody></table></div>
-    <p class="table-note">出典：第5回 資料2 p.8・p.9（PDF9・10枚目）。調査対象：医療関係職種の有資格者のうち、この設問に回答した8,308名（全職種）。速報値。看護師と臨床工学技士は、パワハラ・セクハラで合計が高かった職種として載せました。「自分が受けた」だけでみると、パワハラはPT10.2％、OT11.2％、ST11.5％、看護師14.5％でした。</p>
-    <p class="table-note" style="margin:-14px 0 24px;">相談対応の出典：第5回 資料2 p.10（PDF11枚目）。</p>
-    <p>資料では、相談対応について、「上司・管理者へ相談した」が多い一方、職場で相談をしない割合が一定数あったり、事実確認等が行われた割合が少なかったりする傾向がみられるとされています。</p>
-
-    <div class="topic">
-      <p style="margin:0 0 10px;"><span class="lbl lbl-voice">Xで寄せられた声</span>臨床工学技士がパワハラ・セクハラで2位だった点について、運営者（X「リハ翻訳科」）の投稿に、「オペ室・カテ室」と「透析」の現場の話が多く寄せられました。個人が特定されないよう要約しており、個々の経験談で、調査結果の原因を示すものではありません。</p>
-    </div>
-    <p class="takeaway"><b>読み取れること</b>継続に必要なこととして、給与・処遇に加えて、勤務時間や業務量が上位に挙がっています。ハラスメントの合計は、PT・OT・STのパワハラが全職種（60.8％）以下、カスハラはPT62.3％、ST62.7％で全職種（56.7％）を上回りました。資料2の論点は、この調査結果にも触れたうえで、勤務環境の改善を地域の協議事項に加える案を示しています（後の節）。</p>
-
-  <script src="/ads.js"></script>
-  <!-- 広告：記事中。PC（幅900px以上）は300x250を横に2つ（左：忍者AdMax、右：AdStir）、スマホは1つ（忍者AdMax）。広告会社の割り当ては、入れ替え方針（2026-11-22）に沿ってページごとに変えている。タグはads.js -->
   <div class="ad-no-print" style="margin:24px auto;text-align:center;">
     <p style="font-size:12px;color:#888;margin:0 0 4px;">広告</p>
     <div style="display:flex;justify-content:center;align-items:flex-start;gap:20px;flex-wrap:wrap;">
@@ -411,73 +329,105 @@
     </div>
   </div>
 
-    <h2 id="sec5">養成校は、入学者を確保できる見通し？</h2>
-    <p>ここまでは、現場で働く人の回答でした。次は、これから入る人を迎える養成校の側です。</p>
-    <p>資料1には、学校養成所への調査（令和8年度「医療関係職種へのキャリアチェンジ推進に係る調査研究事業」、Web調査）で、「現在の体制での、入学者の確保の今後の継続見込み」を聞いた結果が載っています。<strong>回答のあった学校養成所のみの集計</strong>で、全国の養成校を網羅した数字ではありません。</p>
-    <div class="table-wrap"><table class="data-table stack-table">
-<thead><tr><th>職種</th><th>回答校数</th><th>10年以上継続可能</th><th>5〜10年は継続可能</th><th>3〜5年は継続可能</th><th>3年以内に困難になる可能性</th><th>すでに深刻な状況</th><th>判断が難しい</th></tr></thead><tbody>
-<tr><td data-label="職種">理学療法士</td><td data-label="回答校数">196</td><td data-label="10年以上継続可能">28.1％</td><td data-label="5〜10年は継続可能">14.8％</td><td data-label="3〜5年は継続可能">13.3％</td><td data-label="3年以内に困難になる可能性">8.2％</td><td data-label="すでに深刻な状況">18.9％</td><td data-label="判断が難しい">16.8％</td></tr>
-<tr><td data-label="職種">作業療法士</td><td data-label="回答校数">139</td><td data-label="10年以上継続可能">21.6％</td><td data-label="5〜10年は継続可能">9.4％</td><td data-label="3〜5年は継続可能">8.6％</td><td data-label="3年以内に困難になる可能性">10.8％</td><td data-label="すでに深刻な状況">30.9％</td><td data-label="判断が難しい">18.7％</td></tr>
-<tr><td data-label="職種">言語聴覚士</td><td data-label="回答校数">48</td><td data-label="10年以上継続可能">12.5％</td><td data-label="5〜10年は継続可能">18.8％</td><td data-label="3〜5年は継続可能">8.3％</td><td data-label="3年以内に困難になる可能性">8.3％</td><td data-label="すでに深刻な状況">33.3％</td><td data-label="判断が難しい">18.8％</td></tr>
-<tr><td data-label="職種">看護師</td><td data-label="回答校数">581</td><td data-label="10年以上継続可能">21.9％</td><td data-label="5〜10年は継続可能">12.2％</td><td data-label="3〜5年は継続可能">11.5％</td><td data-label="3年以内に困難になる可能性">8.3％</td><td data-label="すでに深刻な状況">25.5％</td><td data-label="判断が難しい">20.7％</td></tr>
-<tr><td data-label="職種">全職種</td><td data-label="回答校数">1,332</td><td data-label="10年以上継続可能">23.5％</td><td data-label="5〜10年は継続可能">13.5％</td><td data-label="3〜5年は継続可能">11.2％</td><td data-label="3年以内に困難になる可能性">8.4％</td><td data-label="すでに深刻な状況">23.6％</td><td data-label="判断が難しい">19.7％</td></tr>
+    <h2 id="sec3">3. 辞めずに働けるようにする：資格を取っても、処遇は変わりにくい</h2>
+    <p>新しく入る人が減るなら、いま働いている人に続けてもらうことが、いっそう大事になります。では、何があれば続けられるのか。</p>
+    <p>PTの答えで最も多かったのは「給与・処遇の改善」で、<strong>84.0％</strong>でした（OT78.6％、ST82.4％、看護師78.0％）。</p>
+    <p>では、努力して認定・専門資格を取れば、処遇は上がるのでしょうか。</p>
+    <div class="bars">
+      <div class="bars-title">資格を取っても「処遇には反映されていない」と答えた割合</div>
+      <div class="bar-row"><span class="bar-label">理学療法士</span><span class="bar-track"><span class="bar-fill" style="width:72.1%"></span></span><span class="bar-val">72.1％</span></div><div class="bar-row"><span class="bar-label">作業療法士</span><span class="bar-track"><span class="bar-fill" style="width:68.4%"></span></span><span class="bar-val">68.4％</span></div><div class="bar-row"><span class="bar-label">言語聴覚士</span><span class="bar-track"><span class="bar-fill" style="width:78.4%"></span></span><span class="bar-val">78.4％</span></div><div class="bar-row"><span class="bar-label">看護師</span><span class="bar-track"><span class="bar-fill b-ns" style="width:35.7%"></span></span><span class="bar-val">35.7％</span></div>
+    </div>
+    <p>PTは看護師の約2倍です。資格手当・専門手当が出ている割合も、看護師の41.2％に対して、PTは11.2％でした。</p>
+    <p><strong>なぜ、差がつくのか。</strong>評価する立場から、運営者の見方を書きます。</p>
+    <div class="info-box">
+      <div class="info-title">💡 評価する側（リハ科長）から見ると</div>
+      <p>この調査は、資格を取った人の処遇が変わったかどうかを聞いたものです。データに残るのは「資格の有無」や「手当の有無」なので、「資格を取れば処遇が上がる」「資格を取っても上がりにくい」と、資格を中心に考えがちです。ただ、評価する側の私は、資格そのものを評価の対象にはしていません。</p>
+      <p>前提として、看護師は、認定資格が診療報酬の算定要件になる場面があり、個人の努力が点数や手当につながりやすい面があります。一方、PT・OT・STは、基本的に、18単位を提供すれば誰がやっても同じ点数です。これは個人の努力ではどうにもならない、制度全体の話です。</p>
+      <p>だからこそ、点数に出ない部分で何を見ているかが大事になります。私が見ているのは、自分の仕事に誠実に向き合い、自分から良くなろうとしているかという姿勢や人柄です。資格は、その姿勢が形になった「証」の一つです。資格がなくても、同じように頑張っている人は、同じように評価します。</p>
+      <p>資格が先に来るのではなく、取ろうとする前の過程や姿勢が大事だと考えています。その中身は数字になりにくく、データには出ません。</p>
+      <p>※サイト運営者個人の見方です。勤務先や他の施設の方針を示すものではありません。</p>
+    </div>
+
+    <h3>国の案は？</h3>
+    <p>処遇改善は、離職を防ぐためにも、新しいなり手を増やすためにも「不可欠」と書かれました。報酬改定などを通じて、国が必要な措置を講じていくべきだ、としています。ただ、金額や方法は、この記事で確認した範囲では書かれていません。</p>
+    <p>資格を診療報酬で評価することは、「重要」という<strong>意見</strong>として紹介されるにとどまっています。</p>
+    <p class="table-note" style="margin-top:0;">出典：第5回 <a href="https://www.mhlw.go.jp/content/10800000/001762757.pdf" target="_blank" rel="noopener">資料2</a> p.6・p.13（医療職約1.2万人、Web調査、2026年9月、複数回答、速報値）、第7回 <a href="https://www.mhlw.go.jp/content/10800000/001784421.pdf" target="_blank" rel="noopener">資料1</a> p.2。調査は職能団体を通じて会員に行われたもので、全員の声ではありません。資格は、職能団体や関連学会の資格を含む「認定・専門資格」です。</p>
+    <details class="fold"><summary>資格の表を見る（取得状況・処遇・取ったあとの変化）</summary>
+<p><strong>取得状況</strong></p><div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>取得している</th><th>取得に向けて受講・申請中</th><th>取得を具体的に検討している</th><th>関心はあるが具体的には検討していない</th></tr></thead><tbody>
+<tr><td data-label="職種">理学療法士</td><td data-label="取得している">46.5％</td><td data-label="取得に向けて受講・申請中">10.5％</td><td data-label="取得を具体的に検討している">4.5％</td><td data-label="関心はあるが具体的には検討していない">19.2％</td></tr>
+<tr><td data-label="職種">作業療法士</td><td data-label="取得している">21.6％</td><td data-label="取得に向けて受講・申請中">11.5％</td><td data-label="取得を具体的に検討している">5.4％</td><td data-label="関心はあるが具体的には検討していない">29.7％</td></tr>
+<tr><td data-label="職種">言語聴覚士</td><td data-label="取得している">30.9％</td><td data-label="取得に向けて受講・申請中">6.1％</td><td data-label="取得を具体的に検討している">5.5％</td><td data-label="関心はあるが具体的には検討していない">33.5％</td></tr>
+<tr><td data-label="職種">看護師</td><td data-label="取得している">64.6％</td><td data-label="取得に向けて受講・申請中">0.9％</td><td data-label="取得を具体的に検討している">1.8％</td><td data-label="関心はあるが具体的には検討していない">9.6％</td></tr>
+<tr><td data-label="職種">全職種</td><td data-label="取得している">47.2％</td><td data-label="取得に向けて受講・申請中">7.3％</td><td data-label="取得を具体的に検討している">5.2％</td><td data-label="関心はあるが具体的には検討していない">18.9％</td></tr>
+</tbody></table></div><p><strong>処遇への影響</strong></p><div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>処遇には反映されていない</th><th>資格手当・専門手当が支給されている</th><th>配置・担当業務に活かされる</th></tr></thead><tbody>
+<tr><td data-label="職種">理学療法士</td><td data-label="処遇には反映されていない">72.1％</td><td data-label="資格手当・専門手当が支給されている">11.2％</td><td data-label="配置・担当業務に活かされる">12.1％</td></tr>
+<tr><td data-label="職種">作業療法士</td><td data-label="処遇には反映されていない">68.4％</td><td data-label="資格手当・専門手当が支給されている">11.6％</td><td data-label="配置・担当業務に活かされる">8.0％</td></tr>
+<tr><td data-label="職種">言語聴覚士</td><td data-label="処遇には反映されていない">78.4％</td><td data-label="資格手当・専門手当が支給されている">12.5％</td><td data-label="配置・担当業務に活かされる">1.1％</td></tr>
+<tr><td data-label="職種">看護師</td><td data-label="処遇には反映されていない">35.7％</td><td data-label="資格手当・専門手当が支給されている">41.2％</td><td data-label="配置・担当業務に活かされる">28.1％</td></tr>
+<tr><td data-label="職種">全職種</td><td data-label="処遇には反映されていない">62.7％</td><td data-label="資格手当・専門手当が支給されている">16.1％</td><td data-label="配置・担当業務に活かされる">18.3％</td></tr>
+</tbody></table></div><p><strong>取ったあとの変化</strong></p><div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>より専門的・高度な業務を担当</th><th>昇給（資格手当）につながった</th><th>昇進・昇格につながった</th><th>特に影響はなかった</th></tr></thead><tbody>
+<tr><td data-label="職種">理学療法士</td><td data-label="より専門的・高度な業務を担当">26.4％</td><td data-label="昇給（資格手当）につながった">8.7％</td><td data-label="昇進・昇格につながった">5.3％</td><td data-label="特に影響はなかった">30.3％</td></tr>
+<tr><td data-label="職種">作業療法士</td><td data-label="より専門的・高度な業務を担当">26.6％</td><td data-label="昇給（資格手当）につながった">10.5％</td><td data-label="昇進・昇格につながった">7.4％</td><td data-label="特に影響はなかった">25.0％</td></tr>
+<tr><td data-label="職種">言語聴覚士</td><td data-label="より専門的・高度な業務を担当">20.5％</td><td data-label="昇給（資格手当）につながった">7.7％</td><td data-label="昇進・昇格につながった">6.0％</td><td data-label="特に影響はなかった">33.3％</td></tr>
+<tr><td data-label="職種">看護師</td><td data-label="より専門的・高度な業務を担当">64.3％</td><td data-label="昇給（資格手当）につながった">26.3％</td><td data-label="昇進・昇格につながった">30.6％</td><td data-label="特に影響はなかった">3.7％</td></tr>
+<tr><td data-label="職種">全職種</td><td data-label="より専門的・高度な業務を担当">39.7％</td><td data-label="昇給（資格手当）につながった">12.7％</td><td data-label="昇進・昇格につながった">10.5％</td><td data-label="特に影響はなかった">22.0％</td></tr>
+</tbody></table></div><p class="table-note" style="margin-top:0;">取得状況と、取ったあとの変化は、第6回（12/9）で作り直された表（<a href="https://www.mhlw.go.jp/content/10800000/001778012.pdf" target="_blank" rel="noopener">資料2</a> p.8・p.10、速報値）の数字です。処遇への影響は、第5回 資料2 p.13。</p><p>PTの46.5％が取得しているのは、運営者の実感より高い数字でした。取得の壁は、PTで「研修に参加する時間の確保」72.6％、「受講料などの費用」71.1％です（第6回 資料2 p.11）。</p>
+    </details>
+    <details class="fold"><summary>続けるために必要なことの表を見る</summary>
+<div class="table-wrap"><table class="data-table stack-table"><thead><tr><th>職種</th><th>給与・処遇の改善</th><th>希望に合う勤務時間・勤務日数</th><th>業務量・責任の調整</th><th>短時間勤務・柔軟な働き方</th></tr></thead><tbody>
+<tr><td data-label="職種">理学療法士</td><td data-label="給与・処遇の改善">84.0％</td><td data-label="希望に合う勤務時間・勤務日数">53.4％</td><td data-label="業務量・責任の調整">53.3％</td><td data-label="短時間勤務・柔軟な働き方">33.6％</td></tr>
+<tr><td data-label="職種">作業療法士</td><td data-label="給与・処遇の改善">78.6％</td><td data-label="希望に合う勤務時間・勤務日数">60.2％</td><td data-label="業務量・責任の調整">56.0％</td><td data-label="短時間勤務・柔軟な働き方">40.2％</td></tr>
+<tr><td data-label="職種">言語聴覚士</td><td data-label="給与・処遇の改善">82.4％</td><td data-label="希望に合う勤務時間・勤務日数">66.0％</td><td data-label="業務量・責任の調整">57.0％</td><td data-label="短時間勤務・柔軟な働き方">46.7％</td></tr>
+<tr><td data-label="職種">看護師</td><td data-label="給与・処遇の改善">78.0％</td><td data-label="希望に合う勤務時間・勤務日数">69.0％</td><td data-label="業務量・責任の調整">64.5％</td><td data-label="短時間勤務・柔軟な働き方">47.6％</td></tr>
+<tr><td data-label="職種">全職種</td><td data-label="給与・処遇の改善">77.6％</td><td data-label="希望に合う勤務時間・勤務日数">57.4％</td><td data-label="業務量・責任の調整">51.8％</td><td data-label="短時間勤務・柔軟な働き方">38.7％</td></tr>
 </tbody></table></div>
-    <p class="table-note">出典：第5回 資料1 p.22（PDF23枚目）「医療関係職種の学校養成所の経営見通し」。単一回答。調査対象：回答のあった学校養成所（全職種1,332校）。速報値の表記は資料にありません。</p>
-    <p>「すでに深刻な状況」と答えた学校養成所の割合は、全体で23.6％でした。PTが18.9％、OTが30.9％、STが33.3％です。回答のあった学校養成所は、PT196校、OT139校、ST48校で、STは数が少ない点に注意が必要です。資料には、5年以内で継続困難と回答した学校養成所の割合が約半数を占めている職種が見受けられる、とも書かれていますが、どの職種かは書かれていません。</p>
-    <p>就職状況は、第4回（8月24日）の資料4が再掲されています。学校養成所ごとに県内・県外就職の割合が異なること、各都道府県に学校養成所があるとは限らない職種があることから、人材がどう供給されているかは引き続き把握が必要とされています（資料にはST〔37校〕などのグラフがあります）。</p>
-    <p class="takeaway"><b>読み取れること</b>回答のあった学校では、OT・STで「すでに深刻な状況」の割合が3割台でした。ただし、回答校のみの集計で、回答校数も職種によって大きく異なります。</p>
+    </details>
+    <details class="fold"><summary>ハラスメントの経験を見る</summary>
+<p>「自分が受けた」「見聞きした」「両方ある」を足した割合です（この記事での計算）。PT・OT・STは、パワハラは全職種と同じか低め、カスハラは同じか高めでした。</p><div class="table-wrap"><table class="data-table stack-table">
+<thead><tr><th>職種</th><th>パワハラ（受けた＋見聞きした）</th><th>セクハラ（受けた＋見聞きした）</th><th>カスハラ（受けた＋見聞きした）</th></tr></thead><tbody>
+<tr><td data-label="職種">看護師</td><td data-label="パワハラ">73.8％</td><td data-label="セクハラ">44.1％</td><td data-label="カスハラ">73.6％</td></tr>
+<tr><td data-label="職種">臨床工学技士</td><td data-label="パワハラ">64.6％</td><td data-label="セクハラ">39.3％</td><td data-label="カスハラ">50.6％</td></tr>
+<tr><td data-label="職種">理学療法士</td><td data-label="パワハラ">57.2％</td><td data-label="セクハラ">38.2％</td><td data-label="カスハラ">62.3％</td></tr>
+<tr><td data-label="職種">作業療法士</td><td data-label="パワハラ">54.0％</td><td data-label="セクハラ">37.1％</td><td data-label="カスハラ">56.8％</td></tr>
+<tr><td data-label="職種">言語聴覚士</td><td data-label="パワハラ">60.7％</td><td data-label="セクハラ">37.3％</td><td data-label="カスハラ">62.7％</td></tr>
+<tr><td data-label="職種">全職種</td><td data-label="パワハラ">60.8％</td><td data-label="セクハラ">35.3％</td><td data-label="カスハラ">56.7％</td></tr>
+</tbody></table></div><p class="table-note" style="margin-top:0;">出典：第5回 資料2 p.8〜9。速報値。「自分が受けた」だけでは、パワハラはPT10.2％、OT11.2％、ST11.5％、看護師14.5％です。</p><div class="topic">
+      <p style="margin:0 0 10px;"><span class="lbl lbl-voice">Xで寄せられた声</span>臨床工学技士がパワハラ・セクハラで2位だった点について、運営者（X「リハ翻訳科」）の投稿に、「オペ室・カテ室」と「透析」の現場の話が多く寄せられました。個人が特定されないよう要約しており、個々の経験談で、調査結果の原因を示すものではありません。</p>
+    </div>
+    </details>
 
-    <h2 id="sec7">社会人が参入しやすい養成課程とは？</h2>
-    <p>最初の認知度と同じ社会人調査（40,520名）には、社会人が医療職を目指すときの障壁や、望ましい学び方を聞いた設問もありました。受講形態の質問は、関心のある1,400名だけが答えています。</p>
-    <ul>
-      <li>一般の社会人の16.5％（約6人に1人）が、医療関係職種の資格取得を検討した経験がありました（現在検討している2.3％、過去に検討して断念した5.5％、過去に検討し現在は検討していない8.8％。四捨五入のため、内訳の足し算は16.6％になります）。</li>
-      <li>検討したものの断念した、または現在は検討していない理由は、「学費負担が大きい」37.1％、「仕事との両立が難しい」33.4％、「年齢面に不安がある」28.1％の順でした（複数回答）。</li>
-      <li>関心のある社会人1,400名のうち、「働きながら学べる課程」を希望する人は75.1％でした。医療職への調査では、この希望は88.1％（PT91.0％、OT90.7％、ST82.8％、看護師82.1％）でした。</li>
-      <li>受講しやすい学修形態は、「休日中心のオンデマンド授業」36.5％、「オンデマンドと対面授業の併用」28.9％、「土日中心の対面授業」26.6％、「朝晩のオンデマンド授業」26.3％でした（複数回答）。</li>
-    </ul>
-    <p class="table-note" style="margin-top:0;">出典：第5回 資料3 p.8〜p.12・p.25（PDF9〜13・26枚目）。速報値。</p>
-    <p class="takeaway"><b>読み取れること</b>働きながら学べる形への希望は、社会人でも医療職でも高い割合でした。学費と仕事との両立が、断念理由の上位です。</p>
-    <h3>第6回で示された、養成校側の状況</h3>
-    <p>学校側の調査では、社会人専用の課程・学級を設けているのは、PTで2.5％でした。社会人入学者の割合は、PTの3年課程で8.8％、4年課程で0.9％です。国は、教育の質を保ちつつ、既修得単位の評価（履修免除）や、オンデマンド・遠隔授業の整備を進める案を示しました。</p>
-    <p class="table-note" style="margin-top:0;">出典：第6回 資料3 スライド11・12・23。</p>
+    <h2 id="sec6">4. 地域で支える：まず、どこに何人いるかを数える</h2>
+    <p>ここまでの3つを、誰が、どこで進めるのか。国の案の答えは<strong>都道府県</strong>です。</p>
+    <p>ただ、いまの都道府県の計画は、リハ職については手薄なところがあります。中間とりまとめ（案）は、<strong>看護職員以外の医療職については、多くの都道府県で、具体的な対策が書かれていない状況もみられる</strong>、と指摘しました。職種によっては、働いている人の人数、年齢、就業先のデータも十分ではありません（p.3）。</p>
+    <p>どこに何人いるか分からなければ、足りているのかどうかも話し合えません。そこで、2つの案が出ました。</p>
+    <h3>案1：PT・OT・STにも「業務従事者届」を作る</h3>
+    <p>看護職員や歯科衛生士、歯科技工士には、働いている場所などを届け出る制度があります。PT・OT・STにはありません。案は、PT・OT・STを含む<strong>9職種にも、この届出を整備する</strong>というものです。研修を受けた情報なども届け出るしくみが考えられています。</p>
+    <p>リハ職は病院だけでなく、訪問、通所、介護施設でも働いています。就業先まで数えられるようになれば、「地域にリハ職が何人いて、どこで足りないのか」を、数字で言えるようになるかもしれません（運営者の見方）。この届出の意味は、<a href="senzai-pt-ot-st-jukyu.html">潜在PT・OT・STはなぜ数えられないのか</a>でくわしく書いています。</p>
+    <h3>案2：都道府県に「確保対策協議会（仮称）」を置く</h3>
+    <p>市町村、職能団体、養成校、医療機関、ハローワークなどが集まり、人の確保、養成校、勤務環境を話し合う場です。第5回では、養成所の新しい指定の申請があったときに、この場で意見を聞く案も出ています。</p>
+    <p>第5回では「プラットフォーム」と呼ばれ、「置いてはどうか」という投げかけでした。第6回で「協議会（仮称）」の案になり、第7回の案では「設置を進めることが必要」と、一段はっきりした書き方になりました。</p>
+    <p>お金の面では、協議の場をモデル的に作る事業として、令和9年度の概算要求に29億円が入っています。要求の段階の金額です。</p>
+    <p class="table-note" style="margin-top:0;">出典：第7回 <a href="https://www.mhlw.go.jp/content/10800000/001784421.pdf" target="_blank" rel="noopener">資料1</a> p.3〜4・p.12・p.16、<a href="https://www.mhlw.go.jp/content/10800000/001784422.pdf" target="_blank" rel="noopener">資料2（概要）</a> p.1、第5回 <a href="https://www.mhlw.go.jp/content/10800000/001762855.pdf" target="_blank" rel="noopener">資料1</a> p.33・p.41。</p>
 
-    <h2 id="sec6">国が示した論点・案は？</h2>
-    <p>ここまでが、第5回に出た調査結果です。次は、国（事務局）が示した論点と案です。</p>
-    <h3>地域の協議の場（プラットフォーム）</h3>
-    <p>資料1の論点は、次の2点です。いずれも「してはどうか」という投げかけで、決定ではありません。</p>
+    <h2 id="giji">PT・OT・STの3協会は、何を求めた？</h2>
+    <p>第5回（10月26日）の議事録から、3協会の発言を整理しました。<strong>3協会とも、協議の場を作ることには賛成</strong>です。そのうえで、求めたことは少しずつ違います。</p>
     <ul>
-      <li>医療関係職種の確保に関する地域の関係者が、情報共有や協議を行う枠組み（プラットフォーム）を置く案です。構成員は、市町村、県職能団体、公共職業安定所、養成機関、医療提供施設など。主な協議事項は、医療従事者の確保、養成体制の安定化、業務効率化・勤務環境改善とされています。</li>
-      <li>養成所の指定等の申請があった場合に、プラットフォームで意見を聴取する案です。</li>
+      <li><strong>PT協会</strong>：看護師だけの話にならないように。ほかの職種が置いていかれないためのガイドを</li>
+      <li><strong>OT協会</strong>：病院だけでなく、在宅・介護・障害福祉の需要も数えてほしい</li>
+      <li><strong>ST協会</strong>：養成校を、廃止が決まる前から支えるしくみを</li>
     </ul>
-    <p>資料2の論点では、医療機関の業務効率化・勤務環境改善を、プラットフォームの協議事項の一つとして位置づけてはどうか、とされています。資料2は、現状認識として、働き続ける条件の節で見た、継続条件やハラスメントの調査結果にも触れています。資料5（議論のたたき台）は、第3回に事務局が試みに作った、地域の養成・確保体制のイメージ図です。</p>
-    <h3>概算要求（令和9年度）</h3>
-    <p>「医療従事者の安定的な養成・確保支援事業」として、令和9年度概算要求額が29億円（前年度当初予算額は「－」）と示されています。都道府県ごとのプラットフォーム設置などを、最大15か所でモデル的に行い、補助率は定額（10/10相当）です。<strong>これは要求で、予算が成立したわけではありません。</strong></p>
-    <h3>第6回（12/9）で示された案</h3>
-    <p>第6回では、都道府県ごとに「医療関係職種の確保対策協議会（仮称）」を置き、需給の見通しや養成体制のデータで話し合う枠組みの案が示されました（資料1 p.5〜6、p.17）。なお、勤め先を届け出る仕組み（業務従事者届）の対象は、医師・看護師・歯科衛生士などで、PT・OT・STは含まれていません（資料1 p.3）。資料2の論点には、この届出の仕組みを使った情報提供の在り方も挙がっています（p.33）。</p>
-    <p class="takeaway"><b>読み取れること</b>資料は、養成・確保の状況が地域ごとに異なることを前提に、地域単位で協議する枠組みを案として示しています。いずれも案の段階です。</p>
-    <h3 id="dai7">第7回（12/22）中間とりまとめ（案）</h3>
-    <p>第7回は、書面による持ち回りで開かれ、第6回までの議論をまとめた「中間とりまとめ（案）」が示されました。案の中で「必要である」「重要である」などと書かれた方向性と、「意見があった」と紹介された内容を、分けて整理します。</p>
-    <p><strong>方向性として書かれたこと</strong></p>
-    <ul>
-      <li><strong>協議会（仮称）：</strong>都道府県に設置を進め、養成・確保対策を計画的に推進することが必要（資料1 p.3〜4）。法的な位置づけは「位置付ける場合には」という書き方です（p.6）。</li>
-      <li><strong>業務従事者届：</strong>第6回の資料では対象に含まれていなかったPT・OT・STなど9職種（資料2 p.1）にも、制度を整備することが必要（資料1 p.12）。時期は「早期に」とあるだけです。研修受講情報なども届け出る仕組みにする、とされています（p.16）。</li>
-      <li><strong>養成校：</strong>課程の廃止に至る前の段階から、連携・再編などの対策を検討することが重要（p.7〜8）。</li>
-      <li><strong>社会人の養成：</strong>すでに取った単位の評価（履修免除）の促進、遠隔授業の推進、働きながら受けやすい形態の検討が重要（p.18）。夜間・土日・短時間の開講形態を設けている学校養成所は3％、という調査結果も示されています。</li>
-      <li><strong>処遇改善：</strong>必要な措置を講じていくべき（p.2）。具体的な金額や方法は、この記事で確認した範囲では見当たりません。</li>
-      <li><strong>今後：</strong>厚労省が、この方向性を社会保障審議会医療部会に報告する（p.19）。</li>
-    </ul>
-    <p><strong>意見として紹介されたこと</strong></p>
-    <ul>
-      <li>業務従事者届の法的な義務化（p.12）</li>
-      <li>何よりもまず処遇改善が不可欠（p.19。多くあった意見とされています）</li>
-      <li>養成所の教員配置基準の緩和の検討、人員配置基準や専従要件の緩和の検討（p.20）</li>
-    </ul>
-    <p>多くは医療関係職種に共通の内容で、PT・OT・STだけに向けた対策は書かれていません。届出の案がリハ職に何をもたらすかは、<a href="senzai-pt-ot-st-jukyu.html">潜在PT・OT・STはなぜ数えられないのか</a>にまとめています。</p>
-
-    <h2 id="giji">委員からは、どんな意見が出た？（第5回の議事録）</h2>
-    <p>第5回の議事録（11月19日掲載）を、原文で最後まで読みました。ここでは、議題1・2（資料1・資料2）への発言を、団体ごとの要点にまとめます。<strong>発言の言い回しそのままではなく、この記事の整理です。</strong>個人名は載せず、所属の団体名で書きます。議題3（資料3）は報告のみで、議論は行われませんでした。</p>
-
-    <h3>全体の流れ</h3>
+    <p>第7回の案と見比べると、ST協会の求めた「廃止の前から」は、近い内容が書き込まれました。PT協会の心配は、「看護職員以外は、対策が書かれていない県が多い」という案の指摘と重なります（運営者の見方）。</p>
+    <p class="table-note" style="margin-top:0;">出典：<a href="https://www.mhlw.go.jp/stf/shingi2/0000161127_00110.html" target="_blank" rel="noopener">第5回 議事録</a>。発言の言い回しそのままではなく、この記事の要約です。検討会の結論ではありません。</p>
+    <details class="fold"><summary>3協会の発言を、くわしく見る</summary>
+<div class="table-wrap"><table class="data-table stack-table">
+<thead><tr><th>協会</th><th>主な発言（要点）</th></tr></thead>
+<tbody>
+<tr><td data-label="協会">日本理学療法士協会</td><td data-label="主な発言（要点）">・資料1・2とも賛成。看護師不足への対応は前提としても、他の職種が置いていかれないよう、都道府県へのガイドを求めた。<br>・養成校と都道府県の職能団体が連携して行っている出前授業や職場体験への、支援を要望した。<br>・資料2の「認定・専門資格が処遇に反映されていない」という結果について、認定の仕組みで、職場内の活性化につなげてほしいと要望した。</td></tr>
+<tr><td data-label="協会">日本作業療法士協会</td><td data-label="主な発言（要点）">・設置に賛同。設置自体を目的とせず、地域の実情に応じた具体策につなげてほしいと述べた。<br>・需給の推計に、病院中心の医療需要だけでなく、在宅医療、介護、障害福祉、予防、地域生活支援を含む、総合的な需要を反映するよう求めた。<br>・業務従事者届、入学状況、卒業生の就業状況を使った、職種別・地域別の分析と、ブロック内での情報共有を求めた。<br>・認定制度と勤改センターの連携を強め、プラットフォームで把握した課題を、個別の支援につなげることを期待した。</td></tr>
+<tr><td data-label="協会">日本言語聴覚士協会</td><td data-label="主な発言（要点）">・設置に賛成。情報共有にとどまらず、職種別・地域別の需要の把握から、対策と評価につなげることを求めた。<br>・養成校の定員充足率の低下や教員不足には、廃止が決まる前から、支援や学校間の連携を検討する仕組みが必要だと述べた。個々の養成校の状況だけで、直ちに規模の縮小や統廃合を判断すべきではなく、人口減少地域では養成校が人材供給の基盤になっている場合もある、とした。<br>・教育の質を前提に、養成校間の連携、遠隔授業、実習施設の共同利用を検討してほしいと要望した。<br>・STも、給料・処遇の改善に加え、希望に合う勤務時間、業務量や責任の調整、柔軟な働き方が求められているとして、ICTの活用や育児・介護との両立支援などの具体策を、プラットフォームで協議するよう求めた。</td></tr>
+</tbody></table></div>
+    </details>
+    <details class="fold"><summary>協議の場について、ほかの委員の意見</summary>
     <p>プラットフォームの設置そのものには、発言した構成員の多くが賛成でした。議事録を通して読んだ範囲では、設置に反対する発言はありませんでした。そのうえで、次のような条件や懸念が出ました。</p>
     <ul>
       <li><strong>位置づけと権限：</strong>都道府県にすでにある会議体（地域医療対策協議会、地域医療構想調整会議など）との関係や、どこまでの権限を持つのかを、はっきりさせてほしいという意見が複数ありました。事務局は、権限をもって介入するところまでの議論は、これまでなかったと答えました。修学資金のような取組を協議することは考えられる、とも述べています。</li>
@@ -488,19 +438,9 @@
     </ul>
     <p>事務局は最後に、仕組み自体には賛同をもらったと受け止め、職種ごとの状況の違いや、既存の会議体との関係などを、さらに詰めると述べました。</p>
 
-    <h3>PT・OT・STの3協会は、何を求めた？</h3>
-    <div class="table-wrap"><table class="data-table stack-table">
-<thead><tr><th>協会</th><th>主な発言（要点）</th></tr></thead>
-<tbody>
-<tr><td data-label="協会">日本理学療法士協会</td><td data-label="主な発言（要点）">・資料1・2とも賛成。看護師不足への対応は前提としても、他の職種が置いていかれないよう、都道府県へのガイドを求めた。<br>・養成校と都道府県の職能団体が連携して行っている出前授業や職場体験への、支援を要望した。<br>・資料2の「認定・専門資格が処遇に反映されていない」という結果について、認定の仕組みで、職場内の活性化につなげてほしいと要望した。</td></tr>
-<tr><td data-label="協会">日本作業療法士協会</td><td data-label="主な発言（要点）">・設置に賛同。設置自体を目的とせず、地域の実情に応じた具体策につなげてほしいと述べた。<br>・需給の推計に、病院中心の医療需要だけでなく、在宅医療、介護、障害福祉、予防、地域生活支援を含む、総合的な需要を反映するよう求めた。<br>・業務従事者届、入学状況、卒業生の就業状況を使った、職種別・地域別の分析と、ブロック内での情報共有を求めた。<br>・認定制度と勤改センターの連携を強め、プラットフォームで把握した課題を、個別の支援につなげることを期待した。</td></tr>
-<tr><td data-label="協会">日本言語聴覚士協会</td><td data-label="主な発言（要点）">・設置に賛成。情報共有にとどまらず、職種別・地域別の需要の把握から、対策と評価につなげることを求めた。<br>・養成校の定員充足率の低下や教員不足には、廃止が決まる前から、支援や学校間の連携を検討する仕組みが必要だと述べた。個々の養成校の状況だけで、直ちに規模の縮小や統廃合を判断すべきではなく、人口減少地域では養成校が人材供給の基盤になっている場合もある、とした。<br>・教育の質を前提に、養成校間の連携、遠隔授業、実習施設の共同利用を検討してほしいと要望した。<br>・STも、給料・処遇の改善に加え、希望に合う勤務時間、業務量や責任の調整、柔軟な働き方が求められているとして、ICTの活用や育児・介護との両立支援などの具体策を、プラットフォームで協議するよう求めた。</td></tr>
-</tbody></table></div>
-    <p class="table-note">出典：第5回 議事録（<a href="https://www.mhlw.go.jp/stf/shingi2/0000161127_00110.html" target="_blank" rel="noopener">厚労省</a>）の、各協会の構成員の発言。要約はこの記事によるものです。</p>
-    <p class="takeaway"><b>読み取れること</b>3協会とも設置には賛成でした。そのうえで、PT協会は「看護中心にならないこと」、OT協会は「病院以外の需要も数えること」、ST協会は「養成校を、廃止の前から支える仕組み」を、それぞれ挙げました。</p>
-    <p><strong>この記事の見方（推測を含みます）：</strong>訪問、通所、介護施設などで働くリハ職は多いため、需給の推計がどの需要を数えるかで、地域の「足りなさ」の見え方は変わりそうです。OT協会の発言は、この点を先に求めたものと読めます。検討会の結論ではありません。</p>
 
-    <h3>意見が分かれたところ：看護師養成所の教員配置</h3>
+    </details>
+    <details class="fold"><summary>意見が分かれたところ：看護師養成所の教員配置</summary>
     <p>資料1には、地方分権の提案（看護師養成所に専任教員を8人以上置く規定を、弾力化してほしいという内容）と、別の検討会での議論も紹介されました。ただし、今回の論点（資料1の2点）に、教員配置の弾力化は入っていません。事務局は、別の検討会のまとめを受けて、プラットフォームの検討の中で、別の論点として進めてはどうか、という整理を示しています。</p>
     <ul>
       <li>日本看護協会の構成員は、別の検討会でも、教育の質が確保できず、教員の負担が増えるという懸念が大多数だったと述べました。連合の構成員も、まず教員の確保・定着に向けた処遇改善などを進めるべきで、配置基準の弾力化には慎重であるべきだと述べました。</li>
@@ -508,17 +448,21 @@
       <li>臨床工学技士会の構成員は、教員だけでなく高額な設備についても、養成校間の共同利用など、弾力的な扱いを検討してほしいと述べました。</li>
     </ul>
 
-    <h3>資料2：勤務環境改善について</h3>
+
+    </details>
+    <details class="fold"><summary>勤務環境の改善についての意見</summary>
     <ul>
       <li>業務効率化・勤務環境改善を、プラットフォームの協議事項にする案には、発言した構成員の多くが賛成でした。</li>
-      <li><strong>処遇：</strong>連合の構成員は、職種の継続に必要なこととして「給与・処遇の改善」が77.6％で最も高かった点を挙げ（この記事の「働き続けるために、何が必要とされている？」の表と同じ数字です）、勤務環境改善と並べて、処遇改善も重要な課題にするよう求めました。別の構成員も、この回答が際立って高く、喫緊の課題だと述べました。</li>
+      <li><strong>処遇：</strong>連合の構成員は、職種の継続に必要なこととして「給与・処遇の改善」が77.6％で最も高かった点を挙げ、勤務環境改善と並べて、処遇改善も重要な課題にするよう求めました。別の構成員も、この回答が際立って高く、喫緊の課題だと述べました。</li>
       <li><strong>病院の認定：</strong>資料では、認定の対象は病院とされています。歯科の構成員が、小規模の診療所も対象になるのかを質問しました。事務局は、資料では病院としているが、意見も踏まえて引き続き検討すると答えました。</li>
       <li><strong>少人数の職種・小規模施設：</strong>視能訓練士、救急救命士、臨床検査技師の団体などから、少人数で配置される職種や、小規模な施設でも使える好事例や支援を求める意見がありました。</li>
       <li><strong>勤改センター：</strong>何をどこまでできるのか分かりにくい、支援の効果を検証する必要がある、という意見が出ました。一方、連合の構成員は、体制の強化や専門人材の確保に向けた、国の財政支援を求めました。</li>
       <li><strong>質問のやり取り：</strong>ある構成員が、いま働いている人に長く働いてもらうことが、人材の「安定的な確保」にどうつながるのかを質問しました。事務局は、辞める人が出れば人がいなくなるので、減らさないために入れた、と答えました。</li>
     </ul>
 
-    <h3>資料3（報告のみ）への意見</h3>
+
+    </details>
+    <details class="fold"><summary>社会人の養成についての意見</summary>
     <p>資料3は報告のみで、議論は行われませんでした。意見は、次回以降の参考として受けるとされ、事務局の回答も、次回以降になりました。</p>
     <ul>
       <li>診療放射線技師会の構成員は、他分野からの参入や学び直しを受け入れやすくするため、編入制度や、既修得単位の適切な認定などの検討が必要だと述べました。</li>
@@ -527,38 +471,19 @@
     </ul>
     <p class="table-note" style="margin-top:0;">数字の出典：第5回 資料3（社会人向け調査・学校養成所向け調査）のスライド10・35。速報値。発言の内容は、議事録によります。</p>
 
-    <h2 id="sec8">4つの課題と、まだ決まっていないこと</h2>
-    <p>第5回の資料を、この記事の独自の分け方で4つにまとめると、次のようになります。<strong>検討会の公式な分類ではありません。</strong></p>
-    <div class="table-wrap"><table class="data-table stack-table">
-<thead><tr><th>課題（この記事の分類）</th><th>第5回で出た主な内容</th></tr></thead>
-<tbody>
-<tr><td data-label="課題">知ってもらう</td><td data-label="第5回で出た主な内容">職種の認知度、資格取得への関心度、社会人の資格取得の検討経験（資料3）</td></tr>
-<tr><td data-label="課題">働き続けられる</td><td data-label="第5回で出た主な内容">継続に必要なこと、資格取得と処遇、ハラスメント、両立支援（資料2）</td></tr>
-<tr><td data-label="課題">育て続けられる</td><td data-label="第5回で出た主な内容">養成校の入学者確保の見通し、就職状況、働きながら学べる養成課程（資料1・資料3）</td></tr>
-<tr><td data-label="課題">地域で支える</td><td data-label="第5回で出た主な内容">プラットフォームの案、養成所の指定時の意見聴取、概算要求（資料1・資料2・資料5）</td></tr>
-</tbody></table></div>
-    <h3>次に確認すること</h3>
+
+    </details>
+
+    <h2 id="sec8">まだ決まっていないこと</h2>
+    <p>12月22日に出たのは、あくまで<strong>中間とりまとめの「案」</strong>です。次のことは、まだ決まっていません。</p>
     <ul>
-      <li>第6回の議事録が、厚労省のページに載ったとき</li>
-      <li>中間とりまとめが「案」から確定するか。社会保障審議会医療部会への報告で、どんな議論になるか</li>
-      <li>PT・OT・STの業務従事者届が、いつ始まるか。義務になるか</li>
-      <li>第5回で出た意見（資料3への意見など）に、事務局が次回以降どう答えるか</li>
-      <li>協議会（仮称）が、どんな形で設置されるか</li>
-      <li>概算要求29億円が、予算としてどうなるか</li>
+      <li>PT・OT・STの業務従事者届が、いつ始まるか。義務になるか（義務化は「意見」として紹介された段階です）</li>
+      <li>協議会（仮称）が、どんな権限で、いつ置かれるか</li>
+      <li>処遇改善の、具体的な金額と方法</li>
+      <li>概算要求の29億円が、予算としてどうなるか</li>
     </ul>
-    <p>いずれも、公式の資料で確認でき次第、この記事に追記します。</p>
-    <div class="warn-box">
-      <div class="warn-title">⚠️ この記事の情報について（まだ決まっていないこと）</div>
-      <ul>
-        <li>表の数字は、養成校の表を除いて速報値です。確定値では変わる可能性があります。</li>
-        <li>プラットフォームの設置、養成所の指定時の意見聴取は、いずれも案（論点）の段階です。</li>
-        <li>概算要求29億円は、要求額です。予算の成立ではありません。</li>
-        <li>3つの調査は、対象（一般の人、医療職、養成校）が異なります。数字を並べても、一方が他方の原因だとは言えません。</li>
-        <li>医療職の調査は、職能団体を通じて会員に行われたものです。全員の声ではありません。</li>
-        <li>第5回の議事録は掲載済みで、委員の意見は、この記事に整理して載せています。発言の言い回しそのままではなく、この記事の要約です。第6回（12月9日）の資料は反映済みで、議事録は未掲載です（2026年12月10日に確認）。第7回（12月22日）の中間とりまとめ（案）は反映済みです。</li>
-        <li>執筆時点：2026年11月（最終更新：2026年12月）</li>
-      </ul>
-    </div>
+    <p>このあと厚労省は、この方向性を社会保障審議会の医療部会に報告します。動きがあれば、この記事に追記します。</p>
+    <p class="update-note">この記事の調査の数字は、養成校のものを除いて速報値です。3つの調査は対象（一般の人、医療職、養成校）が違うので、どれかがどれかの原因だ、とは言えません。</p>
 
     <h2 id="log">会議ログ・更新履歴</h2>
     <div class="table-wrap"><table class="data-table log-table">
@@ -572,6 +497,7 @@
 <tr><td>第6回</td><td>12/9</td><td>地域における医療関係職種の養成・確保体制の枠組。医療関係職種の資質の向上等。多様な人材が参入しやすい養成課程</td><td><a href="https://www.mhlw.go.jp/stf/newpage_77937.html" target="_blank" rel="noopener">資料</a>／議事録 未掲載</td></tr>
 <tr><td>第7回</td><td>12/22</td><td>中間とりまとめ（案）について（書面による持ち回り開催）</td><td><a href="https://www.mhlw.go.jp/stf/newpage_78276.html" target="_blank" rel="noopener">資料</a></td></tr>
 </tbody></table></div>
+    <p class="update-note">2026年12月25日：全体を「4つの話」に組み直し。「資格を取ったあとの変化」の表を、第6回で作り直された数字にそろえ、定員充足率を追加。</p>
     <p class="update-note">2026年12月23日：第7回（12月22日、書面開催）の中間とりまとめ（案）を反映。</p>
     <p class="update-note">2026年12月10日：第6回（12月9日）の資料1〜3を反映。資格取得の表を第6回の作り直し版（速報値）に差し替え、確保対策協議会（仮称）の案、養成校での社会人の受け入れ状況を追記。</p>
     <p class="update-note">2026年11月22日：第5回の議事録（11月19日掲載）を反映。「未掲載」の記述を直し、委員の意見を整理した節（PT・OT・ST協会の発言を含む）を追加。</p>
@@ -580,32 +506,20 @@
 
     <h2 id="faq">よくある質問</h2>
     <div class="faq-item">
-      <div class="faq-q">Q. 「医療関係職種の安定的な養成・確保に関する検討会」とは何ですか？</div>
-      <div class="faq-a">厚労省の医政局が開く検討会で、地域において必要な医療関係職種を安定的に養成・確保するための方策を検討しています。第1回は2026年5月7日、第5回は10月26日でした。</div>
+      <div class="faq-q">Q. この検討会では、何を話し合っているのですか？</div>
+      <div class="faq-a">若い人が減るなかで、地域に必要な医療職をどう育て、どう働き続けてもらうかです。厚労省の医政局が2026年5月から開いています。</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Q. 理学療法士の認知度は何％でしたか？</div>
-      <div class="faq-a">一般の人約4万人への調査で、仕事内容を知っている割合（速報値）は、理学療法士34.9％、作業療法士28.1％、言語聴覚士20.5％でした。看護師は74.1％です。</div>
+      <div class="faq-q">Q. PT・OT・STの業務従事者届は、いつから始まりますか？</div>
+      <div class="faq-a">まだ決まっていません。12月22日の中間とりまとめ（案）で「早期に」導入する方向が示された段階です。法律上の義務にすることは、意見として紹介されています。</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Q. 認定・専門資格を取ると、処遇に反映されますか？</div>
-      <div class="faq-a">医療職の調査（速報値）で、認定・専門資格の取得が「処遇には反映されていない」と答えた割合は、理学療法士72.1％、作業療法士68.4％、言語聴覚士78.4％、看護師35.7％でした。職場や資格の種類によって事情は異なり、この数字だけで個別の職場は判断できません。</div>
+      <div class="faq-q">Q. 「プラットフォーム」と「協議会（仮称）」は、違うものですか？</div>
+      <div class="faq-a">どちらも、都道府県ごとに関係者が集まって話し合う場のことです。第5回では「プラットフォーム」、第6回からは「確保対策協議会（仮称）」という名前で案が示されています。</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Q. プラットフォーム（地域の協議の場）は決まったのですか？</div>
-      <div class="faq-a">まだ決まっていません。第5回では「設置してはどうか」という論点でした。第7回（12月22日）の中間とりまとめ（案）では、都道府県に「確保対策協議会（仮称）」の設置を進めることが必要、とされています。</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Q. 第5回の議事録で、PT・OT・ST協会は何を求めましたか？</div>
-      <div class="faq-a">3協会とも、プラットフォームの設置には賛成でした。PT協会は、看護以外の職種が置いていかれないよう、都道府県へのガイドを求めました。OT協会は、在宅・介護・障害福祉なども含めた需要を、需給の推計に反映するよう求めました。ST協会は、養成校の廃止が決まる前から支援する仕組みを求めました。いずれも委員の意見で、検討会の結論ではありません。</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Q. 概算要求の29億円は、決まった予算ですか？</div>
-      <div class="faq-a">いいえ。令和9年度の概算要求額で、要求の段階です。予算が成立したわけではありません。</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q">Q. 表の数字は確定値ですか？</div>
-      <div class="faq-a">いいえ。厚労省の資料で「速報値」とされているものが多く、確定値では変わる可能性があります。養成校の見通しは、回答のあった学校養成所のみの集計です。</div>
+      <div class="faq-q">Q. 理学療法士の仕事を知っている人は、どのくらいいますか？</div>
+      <div class="faq-a">一般の人約4万人への調査（速報値）で、34.9％でした。作業療法士は28.1％、言語聴覚士は20.5％、看護師は74.1％です。</div>
     </div>
 
     <div class="source-box">
@@ -617,6 +531,7 @@
         <li>資料2 医療機関における業務効率化・勤務環境改善について：<a href="https://www.mhlw.go.jp/content/10800000/001762757.pdf" target="_blank" rel="noopener">原本PDF</a></li>
         <li>資料3 多様な人材が参入しやすい養成課程に係る調査結果について：<a href="https://www.mhlw.go.jp/content/10800000/001762756.pdf" target="_blank" rel="noopener">原本PDF</a></li>
         <li>資料5 参考資料（議論のたたき台）：<a href="https://www.mhlw.go.jp/content/10800000/001762754.pdf" target="_blank" rel="noopener">原本PDF</a></li>
+        <li>第6回（令和8年12月9日）資料2 医療関係職種の資質の向上等：<a href="https://www.mhlw.go.jp/content/10800000/001778012.pdf" target="_blank" rel="noopener">原本PDF</a>／資料3 養成課程：<a href="https://www.mhlw.go.jp/content/10800000/001777831.pdf" target="_blank" rel="noopener">原本PDF</a></li>
         <li>第7回（令和8年12月22日）資料1 中間とりまとめ（案）：<a href="https://www.mhlw.go.jp/content/10800000/001784421.pdf" target="_blank" rel="noopener">原本PDF</a>／資料2 概要：<a href="https://www.mhlw.go.jp/content/10800000/001784422.pdf" target="_blank" rel="noopener">原本PDF</a></li>
         <li>開催要綱（第1回 資料1）：<a href="https://www.mhlw.go.jp/content/10800000/001741668.pdf" target="_blank" rel="noopener">原本PDF</a></li>
       </ul>
