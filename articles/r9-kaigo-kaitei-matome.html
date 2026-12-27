@@ -218,6 +218,24 @@
 }
 </script>
 <script src="/track-links.js" defer></script>
+<script>
+// 折りたたみの中へのジャンプ：先に開いてから、その場所へ動かす
+(function () {
+  function openTo(hash) {
+    var id = (hash || '').slice(1), t = id && document.getElementById(id);
+    if (!t) return;
+    var d = t.closest('details'), opened = false;
+    while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement.closest('details'); }
+    if (opened) requestAnimationFrame(function () { t.scrollIntoView(); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTo(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () { openTo(location.hash); });
+  document.addEventListener('DOMContentLoaded', function () { openTo(location.hash); });
+})();
+</script>
 <style>
 /* ===== 見出しのメリハリ（2026-11-28 案B採用） ===== */
 .article-body { counter-reset: rsec; }
@@ -247,6 +265,9 @@
 .article-body a.go-card { display: block; background: #e6f1ee; border: 1px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 0 0 20px; text-decoration: none; }
 .go-t { display: block; font-size: 16px; font-weight: 700; color: #1F5C55; line-height: 1.5; }
 .go-d { display: block; font-size: 14px; color: var(--text2); line-height: 1.6; }
+.article-body .topic-head { scroll-margin-top: 70px; }
+.article-body .to-past { margin: 0 0 16px; font-size: 15px; }
+.article-body .to-past a { display: inline-block; padding: 6px 0; font-weight: 700; }
 details.past { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin: 0 0 12px; }
 details.past > summary { cursor: pointer; padding: 14px 16px; font-size: 16px; font-weight: 700; color: #1F5C55; line-height: 1.5; }
 details.past[open] > summary { border-bottom: 1px solid var(--border); }
@@ -315,6 +336,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li>退院時共同指導加算は、老健・介護医療院から退所する人も対象に（p.35〜36）</li>
 <li class="lb-tbd"><span class="lbl lbl-tbd">まだ決まっていない</span>猶予期間の長さ、単位数</li>
 </ul>
+<p class="to-past"><a href="#old-houmon">訪問リハ：これまでの案と委員の意見を見る ↓</a></p>
 <a class="go-card" href="houmon-reha-r9-kaitei.html"><span class="go-t">訪問リハはどう変わる？ →</span><span class="go-d">診療がないとどうなるか、訪問看護との違いまで</span></a>
 <h3 class="svc-head" id="s-tsusho"><span class="svc svc-tsusho">通所リハ</span></h3>
 <p><strong>計画書の中心が、筋トレや歩行から「暮らしの場面」へ寄っていきます。</strong></p>
@@ -326,6 +348,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li>身体的拘束等の適正化の措置が義務に。行っていないと基本報酬が減算（令和12年度改定の施行まで経過措置。p.46〜47）</li>
 <li class="lb-tbd"><span class="lbl lbl-tbd">まだ決まっていない</span>新しい加算の要件の細部、単位数</li>
 </ul>
+<p class="to-past"><a href="#old-tsusho">通所リハ：これまでの案と委員の意見を見る ↓</a></p>
 <a class="go-card" href="tsusho-reha-r9-kaitei.html"><span class="go-t">通所リハはどう変わる？ →</span><span class="go-d">リハマネ加算と、新しい加算の行方</span></a>
   <script src="/ads.js"></script>
   <!-- 広告：記事中。PC（幅900px以上）は300x250を横に2つ（左：忍者AdMax、右：AdStir）、スマホは1つ（AdStir）。タグはads.js -->
@@ -343,8 +366,16 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li>サービスの提供状況や、提供体制に関わる加算の算定状況などに応じて見直す、とされています（p.57）</li>
 <li>今は、リハ職の訪問回数が看護職員を超える場合などに、1回8単位の減算があります。これが厳しくなるのか、別の区分になるのかは分かりません</li>
 <li>同一建物への訪問は、訪問リハと同じく見直し（p.55）</li>
+<li class="lb-voice"><strong>委員からは、訪問リハとの違いをはっきりさせる方向の意見が続きました</strong>（10/19 <a href="https://www.mhlw.go.jp/content/12204500/001771193.pdf" target="_blank" rel="noopener">第271回 議事録</a>）
+<ul>
+<li>江澤委員（日本医師会）：リハ職の訪問は訪問看護の一環で、訪問リハとは違う。今の減算を「より厳しく」</li>
+<li>伊藤委員（健保連）：PTの訪問が主体の場合は、訪問リハとの役割分担を明確に。評価にメリハリを</li>
+<li>東委員（全老健）：回数の比較だけでなく、訪問看護の固有の役割に応じた評価を</li>
+</ul></li>
+<li class="lb-voice"><strong>一方、リハの6団体は11/12に要望書を提出。</strong>これまでの見直しの効果とデータの検証や、在宅リハを受けられる体制の確保を求めています（<a href="https://www.japanpt.or.jp/activity/procedure/04328.html" target="_blank" rel="noopener">日本理学療法士協会のページ</a>）</li>
 <li class="lb-tbd"><span class="lbl lbl-tbd">まだ決まっていない</span>減算か区分か、対象の線引き、単位数</li>
 </ul>
+<p class="to-past"><a href="#old-houkan">リハ職の評価：これまでの議論をくわしく見る ↓</a></p>
 <h3 class="svc-head" id="s-roken"><span class="svc svc-roken">老健</span></h3>
 <p><strong>初期加算と、短期集中リハの要件が見直されます。</strong></p>
 <ul>
@@ -354,6 +385,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li>多床室の室料負担は、介護医療院のⅠ型に導入（p.57）</li>
 <li class="lb-tbd"><span class="lbl lbl-tbd">まだ決まっていない</span>単位数、要件の細部</li>
 </ul>
+<p class="to-past"><a href="#old-roken">老健：これまでの案と委員の意見を見る ↓</a></p>
 <h3 class="svc-head" id="s-day"><span class="svc svc-day">デイサービス（通所介護）</span></h3>
 <p><strong>同じ敷地の建物に住む人が多い事業所ほど、報酬が下がる区分ができます。</strong></p>
 <ul>
@@ -363,6 +395,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li>身体的拘束等の適正化は、通所リハと同じく義務に（p.46〜47）</li>
 <li class="lb-tbd"><span class="lbl lbl-tbd">まだ決まっていない</span>逓減の割合の線引き、単位数</li>
 </ul>
+<p class="to-past"><a href="#old-day">デイサービス：これまでの案を見る ↓</a></p>
 <h3 class="svc-head" id="s-shogu"><span class="svc svc-shogu">処遇改善</span></h3>
 <p><strong>ベースアップの支援は、令和9年度と10年度に月1.1万円ずつ。訪問リハと訪問看護にも、上乗せの区分ができます。</strong></p>
 <ul>
@@ -372,6 +405,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li><strong>改定の施行までに加算を取っていなかった事業所は、減算になります</strong>（審議報告 p.14〜15）</li>
 <li class="lb-tbd"><span class="lbl lbl-tbd">まだ決まっていない</span>加算率、減算の大きさ</li>
 </ul>
+<p class="to-past"><a href="#old-shogu">処遇改善：これまでの案を見る ↓</a></p>
 <a class="go-card" href="houmon-reha-shogu-kaizen.html"><span class="go-t">訪問リハの処遇改善加算 →</span><span class="go-d">いまの金額の試算、職場への確認の仕方、令和9年度の変更</span></a>
 <h3 class="svc-head" id="s-common"><span class="svc svc-etc">共通の見直し</span></h3>
 <ul>
@@ -596,7 +630,8 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <details class="past" id="sec5"><summary>サービス別：10〜12月の案と、委員の意見</summary>
 <div class="past-in">
 <p>審議報告の前に出ていた案と、委員の意見です。いまの内容は、上の「サービス別：どう変わる？」を見てください。</p>
-<h3 class="svc-head"><span class="svc svc-tsusho">通所リハ</span><span class="svc-rest">（<a href="https://www.mhlw.go.jp/content/12300000/001758861.pdf" target="_blank" rel="noopener">第270回 資料3</a>）</span></h3>
+<h3 class="svc-head" id="old-tsusho"><span class="svc svc-tsusho">通所リハ</span><span class="svc-rest">（<a href="https://www.mhlw.go.jp/content/12300000/001758861.pdf" target="_blank" rel="noopener">第270回 資料3</a>）</span></h3>
+<p class="to-past"><a href="#s-tsusho">↑ 通所リハの「どう変わる？」に戻る</a></p>
 <p class="update-note">11/26（第277回）：同一建物居住者に係る報酬区分の見直し案と、医師の常勤要件を週31時間以上にする案が出ています。11/20（第276回）：リハマネ加算(ハ)を含む加算の再編案が出ています。11/16（第275回）：訪問系・通所系にも生産性向上の委員会の設置・開催を義務づける案が出ています。詳しくは、上の「会議ごとの動き」を見てください。</p>
 <div class="topic">
 <p class="topic-head"><strong>① リハマネ加算：計画書の主役が「筋トレ」から「暮らしの場面」へ寄っていく</strong></p>
@@ -642,7 +677,8 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <p>通所リハの収支差率は2.0%（R6年度決算、税引前、物価高対策補助金を含まない）。訪問リハは10.8%、通所介護は6.2%。<br>
 出典：<a href="https://www.mhlw.go.jp/stf/newpage_73633.html" target="_blank" rel="noopener">第258回（6/15）資料3 p.32</a>（会議ページ。資料3に掲載）</p>
 </div>
-<h3 class="svc-head"><span class="svc svc-houmon">訪問リハ</span><span class="svc-rest">（<a href="https://www.mhlw.go.jp/content/12300000/001760334.pdf" target="_blank" rel="noopener">第271回 資料4</a>）</span></h3>
+<h3 class="svc-head" id="old-houmon"><span class="svc svc-houmon">訪問リハ</span><span class="svc-rest">（<a href="https://www.mhlw.go.jp/content/12300000/001760334.pdf" target="_blank" rel="noopener">第271回 資料4</a>）</span></h3>
+<p class="to-past"><a href="#s-houmon">↑ 訪問リハの「どう変わる？」に戻る</a></p>
 <p class="update-note">11/26（第277回）：同一建物の利用者が複数回利用する場合などの報酬区分の見直し案と、医師の常勤要件を週31時間以上にする案が出ています。11/16（第275回）：訪問系にも生産性向上の委員会の設置・開催を義務づける案と、記録のICT機器やAI等文書作成補助ツールの導入の評価案が出ています。処遇改善加算の算定率（令和8年6月）は59.8％です。詳しくは、上の「会議ごとの動き」を見てください。</p>
 <div class="topic">
 <p class="topic-head"><strong>① 診療未実施減算：医師の診察を、事業所の側で確保する方向へ</strong></p>
@@ -685,6 +721,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li class="lb-src"><span class="lbl lbl-src">出典</span><a href="https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/material/zaiseia20261104/01.pdf" target="_blank" rel="noopener">財務省 財政制度分科会（11/4）資料 p.70</a></li></ul>
 </div>
 <h3 class="svc-head"><span class="svc svc-houkan">訪問看護</span><span class="svc-rest">（<a href="https://www.mhlw.go.jp/content/12300000/001760335.pdf" target="_blank" rel="noopener">第271回 資料3</a>）</span></h3>
+<p class="to-past"><a href="#s-houkan">↑ 訪問看護の「どう変わる？」に戻る</a></p>
 <p class="update-note">11/26（第277回）：同一建物の利用者が複数回利用する場合などの報酬区分の見直し案が出ています。11/16（第275回）：訪問系にも生産性向上の委員会の設置・開催を義務づける案と、記録のICT機器やAI等文書作成補助ツールの導入の評価案が出ています。処遇改善加算の算定率（令和8年6月）は67.6％です。11/20（第276回）の経営実態調査では、収支差率は8.5％でした。詳しくは、上の「会議ごとの動き」を見てください。</p>
 <div class="topic">
 <p class="topic-head"><strong>在宅療養を支える訪問看護提供体制の強化（論点①、<a href="https://www.mhlw.go.jp/content/12300000/001760335.pdf" target="_blank" rel="noopener">p.8以降</a>）</strong></p>
@@ -721,7 +758,8 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 </li></ul>
 </div>
 <div class="topic">
-<p class="topic-head"><strong>リハ職に関わる論点③（期待される役割を踏まえた評価の見直し、<a href="https://www.mhlw.go.jp/content/12300000/001760335.pdf" target="_blank" rel="noopener">p.43以降</a>）</strong></p>
+<p class="topic-head" id="old-houkan"><strong>リハ職に関わる論点③（期待される役割を踏まえた評価の見直し、<a href="https://www.mhlw.go.jp/content/12300000/001760335.pdf" target="_blank" rel="noopener">p.43以降</a>）</strong></p>
+<p class="to-past"><a href="#s-houkan">↑ 訪問看護の「どう変わる？」に戻る</a></p>
 <ul>
 <li><strong>訪問看護ステーションの理学療法士等による訪問看護について、サービスの提供体制や実績等を踏まえた評価の見直しをどう考えるか。</strong>（具体的な案の中身はここでは示されていません）
 </li>
@@ -782,7 +820,8 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li class="lb-mof"><span class="lbl lbl-mof">財務省・財政審の指摘（決定ではありません）</span>11/4の財政審で、PT等の職員割合が過半の訪問看護事業所の収支差率は14.1％（看護職員のみ5.7％、PT等の訪問あり11.1％）と高いとして、提供実態を踏まえ報酬の適正化を図るべきとされました。営利法人の事業所は2008年度の1,211から2025年度の10,467に増えています。</li>
 <li class="lb-src"><span class="lbl lbl-src">出典</span><a href="https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_fiscal_system/proceedings/material/zaiseia20261104/01.pdf" target="_blank" rel="noopener">財務省 財政制度分科会（11/4）資料 p.71</a></li></ul>
 </div>
-<h3 class="svc-head"><span class="svc svc-day">デイサービス</span><span class="svc-rest">（通所介護・地域密着型通所介護）（<a href="https://www.mhlw.go.jp/content/12300000/001759344.pdf" target="_blank" rel="noopener">第270回 資料1</a>）</span></h3>
+<h3 class="svc-head" id="old-day"><span class="svc svc-day">デイサービス</span><span class="svc-rest">（通所介護・地域密着型通所介護）（<a href="https://www.mhlw.go.jp/content/12300000/001759344.pdf" target="_blank" rel="noopener">第270回 資料1</a>）</span></h3>
+<p class="to-past"><a href="#s-day">↑ デイサービスの「どう変わる？」に戻る</a></p>
 <div class="topic">
 <p class="topic-head"><strong>送迎まわり</strong></p>
 <ul>
@@ -813,7 +852,8 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <li class="lb-src"><span class="lbl lbl-src">出典</span><a href="https://www.mhlw.go.jp/content/12300000/001759344.pdf" target="_blank" rel="noopener">第270回 資料1（通所介護）p.14〜16、p.30〜32、p.41</a>
 </li></ul>
 </div>
-<h3 class="svc-head"><span class="svc svc-roken">老健・施設</span><span class="svc-rest">（老健：<a href="https://www.mhlw.go.jp/stf/newpage_76900.html" target="_blank" rel="noopener">第273回</a> 資料2）</span></h3>
+<h3 class="svc-head" id="old-roken"><span class="svc svc-roken">老健・施設</span><span class="svc-rest">（老健：<a href="https://www.mhlw.go.jp/stf/newpage_76900.html" target="_blank" rel="noopener">第273回</a> 資料2）</span></h3>
+<p class="to-past"><a href="#s-roken">↑ 老健の「どう変わる？」に戻る</a></p>
 <p class="update-note">11/20（第276回）：リハ・栄養・口腔の一体的取組の加算再編案で、老健を例にした見直しイメージが示されています。11/20の経営実態調査では、老健の収支差率は0.8％でした。12/3（第278回）には、短期入所療養介護の長期利用への対応案と、老健の室料負担を広げない案が出ています。詳しくは、上の「会議ごとの動き」を見てください。</p>
 <div class="topic">
 <p class="topic-head"><strong>老健：リハにかかわる論点（11/2）</strong></p>
@@ -837,7 +877,8 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 </li>
 <li><strong>9月の要望から</strong>：特養・居住系サービスでの医療ニーズへの対応、特養併設ショートの利用後の状態悪化予防、施設入所者の車椅子、老健の報酬引き上げ（リハ団体の要望の項を参照）。
 </li></ul>
-<h3 class="svc-head"><span class="svc svc-shogu">処遇改善</span><span class="svc-rest"></span></h3>
+<h3 class="svc-head" id="old-shogu"><span class="svc svc-shogu">処遇改善</span><span class="svc-rest"></span></h3>
+<p class="to-past"><a href="#s-shogu">↑ 処遇改善の「どう変わる？」に戻る</a></p>
 <ul>
 <li><strong>流れ</strong>：9/30の基本的な視点（案）の1番目の柱に、「他職種と遜色のない処遇改善」が入っています。9月には、PT・OT・STを配分対象として明確に位置づける要望が出ています（リハ専門職団体協議会）。11/16（第275回）には、令和8年度に拡充した対象（訪問看護・訪問リハなど）を令和9年度も引き続き対象にする案が出ました（資料1 p.34）。12/10（第279回）には、要件の整理と、加算の一部を基本報酬に取り込む案が出ています（「会議ごとの動き」を参照）。</li>
 <li><strong>令和8年度の新設分</strong>（8/28・<a href="https://www.mhlw.go.jp/stf/newpage_75439.html" target="_blank" rel="noopener">第263回</a> <a href="https://www.mhlw.go.jp/content/12300000/001743314.pdf" target="_blank" rel="noopener">資料1</a>）：もともと対象外だった訪問看護・訪問リハ・居宅介護支援にも、処遇改善加算が新設されました。加算率は、訪問リハ1.5%、訪問看護1.8%、居宅介護支援2.1%です（p.34）。算定率は、訪問看護67.6%、訪問リハ59.8%です（p.36）。</li>
@@ -1006,7 +1047,7 @@ details.past[open] > summary { border-bottom: 1px solid var(--border); }
 <h2 id="history">更新履歴と読み方の注意</h2>
 <p class="update-note">最終更新：2026年12月27日。12/25の第282回分科会まで反映しています。</p>
 <ul style="font-size:13px;color:var(--text2);">
-<li>12/27：審議報告が出たのに合わせて、並びを見直し。サービス別の内容を上に、会議ごとの経過と以前の案を「ここまでの経過」にまとめました。処遇改善に、第282回の資料（訪問リハ・訪問看護の上乗せの区分など）を反映。</li>
+<li>12/27：審議報告が出たのに合わせて、並びを見直し。サービス別の内容を上に、会議ごとの経過と以前の案を「ここまでの経過」にまとめました。処遇改善に、第282回の資料（訪問リハ・訪問看護の上乗せの区分など）を反映。訪問看護に、委員の意見と団体の要望の要点を追記。</li>
 <li>12/25：第282回分科会（12/25）の改定率の内訳と、施行時期（令和9年6月等）を反映。</li>
 <li>12/24：審議報告（12/22）と改定率（12/23）を反映。「いまの現在地」を審議報告の内容に書き換え、サービス別の各項の先頭に審議報告の内容を追記。12/10までの案は、経過として残しています。</li>
 <li>12/16：第270〜275回の議事録（12/15公開分を含む）で委員発言を確認。報道ベースの表示を「議事録で確認」に改め、訪問リハの江澤委員の発言を議事録の内容に差し替え（報道ベースの記述は議事録で確認できず削除）。老健・特定地域の弾力化・生産性向上の委員会に、委員の声を追記</li>
